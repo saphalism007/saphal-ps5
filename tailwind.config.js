@@ -85,6 +85,11 @@ export default {
           '0%, 100%': { opacity: '0.5' },
           '50%': { opacity: '1' },
         },
+        /* The step timer on the controller demo, so a sequence visibly runs. */
+        fill: {
+          '0%': { transform: 'scaleX(0)' },
+          '100%': { transform: 'scaleX(1)' },
+        },
       },
       animation: {
         rise: 'rise 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both',
@@ -93,6 +98,7 @@ export default {
         press: 'pressPulse 1.1s ease-in-out infinite',
         sweep: 'sweep 1.6s ease-in-out infinite',
         breathe: 'breathe 2.4s ease-in-out infinite',
+        fill: 'fill linear both',
       },
     },
   },

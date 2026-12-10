@@ -45,6 +45,13 @@ the card goes back to being a wall of text on a phone.
 restarts from the beginning when it is already at the end. Both exist
 because the opposite was shipped and looked broken.
 
+Its Play must always answer the press within a frame. The first step of a
+sequence is already the one on screen, so without the step timer sweeping
+the panel, the accent border and the playing label, pressing Play changes
+nothing visible until the step ends, and the second press people give it
+pauses the thing. Do not lengthen the holds past about 1200ms, and do not
+remove the timer.
+
 ## Getting around
 
 `src/components/Navigation.tsx` holds the back control and the scrolling

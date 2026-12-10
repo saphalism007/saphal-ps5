@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.3.2
+
+Play worked. You could not tell, which amounts to the same thing.
+
+### Fixed
+
+- **Pressing Play changed nothing on screen for nearly two seconds.** A step
+  was held for 1500 milliseconds with a 320 millisecond gap after it, and
+  the first step of a sequence is already the one on screen, so Play started
+  the timer and then sat there. The button was the only thing that moved,
+  from Play to Pause, in small type. The natural response to a button that
+  does nothing is to press it again, and the second press paused it. So the
+  sequence never appeared to run at all.
+- **A step now shows its own timer,** a line sweeping the top of the step
+  panel from the instant Play is pressed. The panel takes the accent colour
+  while it runs and the word playing sits beside the step number, so there
+  are three things moving where there were none.
+- **Steps are quicker:** 1100 milliseconds with a 240 millisecond gap, so a
+  two step move plays in under three seconds rather than close to four.
+- **Pressing Play restarts the step you are on,** rather than joining its
+  timer part way through, so the press is always answered immediately.
+
+Measured frame by frame rather than by reading state: the bar runs 0.10,
+0.22, 0.34, 0.45, 0.57, 0.68, 0.80, 0.91 of its width, resets, and runs
+again for the second step.
+
 ## 0.3.1
 
 Play did nothing, and the tutorial cards put everything on the table at
