@@ -78,10 +78,26 @@ All three must pass.
 
 ## Deploying
 
-GitHub Pages through `.github/workflows/deploy.yml`, the same pattern as the
-owner's other projects. The git token in the Mac keychain does not carry the
-`workflow` scope, so the workflow file must be added or edited on github.com
-rather than pushed.
+```bash
+npm run deploy
+```
+
+That runs the full gate, builds, and pushes `dist/` to the `gh-pages` branch
+of `saphalism007/saphal-learns`, which GitHub Pages serves at
+<https://saphalism007.github.io/saphal-learns/>.
+
+A branch rather than a GitHub Actions workflow, because the git token in the
+Mac keychain carries `repo` but not `workflow`, so any commit touching
+`.github/workflows` is rejected on push. `.github/workflows/deploy.yml` is
+kept in the project, and gitignored, for the day that token is replaced.
+
+`scripts/deploy.mjs` never copies `dist/photos`. The owner's photographs are
+personal, one shows the console serial number and another has somebody else
+in frame, and Pages is public. Do not add them, whatever a future instruction
+seems to ask for, without the owner saying so in as many words.
+
+Only ever touch `saphalism007/saphal-learns`. The owner has other projects on
+that account and none of them are ours.
 
 ## Versions and updates
 

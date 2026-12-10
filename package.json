@@ -10,7 +10,8 @@
     "preview": "vite preview --host",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check": "node scripts/check-style.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "deploy": "npm run check && npm test && npm run build && node scripts/deploy.mjs"
   },
   "engines": {
     "node": ">=22"

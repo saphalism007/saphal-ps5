@@ -17,3 +17,4 @@ public/photos/*
 
 # The full size originals the page copies are made from.
 Pictures/
+/.deploy/

@@ -6,6 +6,8 @@ DualSense rather than written out and left there.
 
 Built for one player, one console and one MacBook. Nothing is sent anywhere.
 
+Live at <https://saphalism007.github.io/saphal-learns/>.
+
 ## The three games
 
 | Game | What it covers |
@@ -37,6 +39,7 @@ page opens on a phone or tablet on the same network.
 | `npm run typecheck` | Type check only |
 | `npm run check` | Writing and design gate |
 | `npm test` | Content integrity and search tests |
+| `npm run deploy` | Gate, build, and publish to GitHub Pages |
 
 Run `npm run check && npm test && npm run build` before every commit.
 
@@ -122,3 +125,13 @@ is there it shows an empty frame rather than a stock photograph. See
 Progress, saved tutorials, setup notes and equipment fields live in this
 browser's local storage under a single key. Nothing leaves the device. The My
 Setup page can download a backup and restore one.
+
+## Deploying
+
+```bash
+npm run deploy
+```
+
+Runs the gate, builds, and pushes the build to the `gh-pages` branch, which
+GitHub Pages serves. The owner's own photographs are never published: they
+stay on the Mac, and the setup page shows empty frames on the public site.
