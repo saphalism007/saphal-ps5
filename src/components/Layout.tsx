@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Bookmark, ChevronRight, Download, FileText, Gamepad2, Home, Laptop, Library, Menu, Monitor, Moon,
   Search, SlidersHorizontal, Sun, TrendingUp, Zap,
 } from 'lucide-react';
 import { GAMES, FC27_SECTIONS } from '../content/games';
 import { icon as resolveIcon } from '../lib/icons';
-import { Link, navigate, useRoute } from '../lib/router';
+import { Link, useRoute } from '../lib/router';
+import SearchBar from './SearchBar';
+import { BackBar, ScrollTools } from './Navigation';
 import { useSaved } from '../lib/store';
 import { cx } from './ui';
 import Logo from './Logo';
@@ -60,7 +62,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <div className="min-w-0">
         <UpdateBar />
         <TopBar onMenu={() => setSheet(true)} />
-        <main className="mx-auto w-full max-w-[82rem] px-5 pb-24 pt-7 sm:px-7 lg:px-10 lg:pt-10">{children}</main>
+        <main className="mx-auto w-full max-w-[82rem] px-5 pb-24 pt-7 sm:px-7 lg:px-10 lg:pt-10">
+          <BackBar />
+          {children}
+        </main>
+        <ScrollTools />
         <footer className="pad-safe-b mx-auto w-full max-w-[82rem] border-t border-line/8 px-5 py-7 sm:px-7 lg:px-10">
           <p className="text-[0.76rem] leading-relaxed text-faint">
             Saphal PS5, built for one PlayStation 5 and one player. Controls are checked against official
@@ -79,25 +85,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 /* ----------------------------------------------------------------- top bar */
 
 function TopBar({ onMenu }: { onMenu: () => void }) {
-  const route = useRoute();
-  const [term, setTerm] = useState('');
-  const input = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
-        e.preventDefault();
-        input.current?.focus();
-      }
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  useEffect(() => {
-    if (route.parts[0] !== 'search') setTerm('');
-  }, [route.path]);
-
+  /* The search box keeps its own state and its own keyboard shortcuts now. */
   return (
     <div className="pad-safe-t sticky top-0 z-30 border-b border-line/8 bg-bg/95 backdrop-blur-sm">
       <div className="mx-auto flex w-full max-w-[82rem] items-center gap-3 px-5 py-3 sm:px-7 lg:px-10">
@@ -110,28 +98,7 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
           <Menu size={17} />
         </button>
 
-        <form
-          className="relative min-w-0 flex-1"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const q = term.trim();
-            if (q.length > 0) navigate(`/search?q=${encodeURIComponent(q)}`);
-          }}
-        >
-          <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint" />
-          <input
-            ref={input}
-            value={term}
-            onChange={(e) => setTerm(e.target.value)}
-            type="search"
-            placeholder="Ask anything: how do I perform a finesse shot?"
-            aria-label="Search every tutorial and control"
-            className="w-full rounded-xl border border-line/12 bg-sunken/70 py-2.5 pl-9 pr-16 text-[0.88rem] text-ink placeholder:text-faint focus:border-accent/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/25"
-          />
-          <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-line/14 px-1.5 py-0.5 text-[0.66rem] text-faint sm:block">
-            /
-          </kbd>
-        </form>
+        <SearchBar />
 
         <Link
           to="/quick"

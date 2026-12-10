@@ -32,6 +32,18 @@ no analytics, no network calls at runtime.
 6. **Do not publish to GitHub without being asked**, and never touch another
    repository.
 
+## Getting around
+
+`src/components/Navigation.tsx` holds the back control and the scrolling
+aids, and `Layout` puts them on every page, so a page never adds its own.
+The back control goes to the page above, not to history: it carries the name
+of where it lands, and a named control that sometimes lands elsewhere is
+worse than none. The system back gesture still does history.
+
+`src/components/SearchBar.tsx` is the header search. It answers as you type
+off the MiniSearch index, and owns its own keyboard shortcuts, so do not add
+a second slash or Cmd K handler elsewhere.
+
 ## Content is a database, not prose
 
 All tutorials live in `src/content/` as typed objects. The controller

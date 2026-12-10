@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.3.0
+
+Getting around. A way back on every page, a search that answers while you
+are still typing, and two things that make a long section easier to read.
+
+### Added
+
+- **A back control on every page, naming where it goes.** Installed on a
+  phone there is no browser chrome, so there is no back arrow at all. It
+  goes to the page above rather than wherever you came from, and says so,
+  because a control that reads "FC 27" and sometimes lands somewhere else
+  is worse than none. The dashboard has none, having nothing above it.
+- **Search answers as you type.** Results appear under the box, grouped
+  into tutorials, controls and drills, each with the section it lives in
+  and the buttons it needs. No Enter, no waiting, no results page unless
+  you want one.
+- **The keyboard works it.** Arrow keys walk the results, Enter opens the
+  one highlighted, Escape closes it. A slash focuses the box from anywhere,
+  and so does Cmd or Ctrl with K.
+- **Filters in the box.** Everything, or one game, without leaving what you
+  were doing. With nothing typed it offers questions worth asking.
+- **A reading line across the top of the window,** filling as you move down
+  a section, so you can tell how much is left without looking for it.
+- **A way back to the top,** appearing once you are far enough down for it
+  to be a nuisance, and staying out of the way until then.
+
+### Changed
+
+- The search box used to take a phrase, wait for Enter and show a page.
+  That is a round trip for a question asked while a match is paused.
+
+Checked on all 18 sections at 375 and 1440 pixels: the control is on every
+page bar the dashboard, labelled correctly, and nothing scrolls sideways.
+
 ## 0.2.4
 
 The app now keeps itself up to date, and the version page reconciles
