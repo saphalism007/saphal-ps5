@@ -16,7 +16,7 @@
   On localhost it keeps the name below, which is harmless: the app does not
   register a worker there at all.
 */
-const VERSION = 'saphal-ps5-0.2.2';
+const VERSION = 'saphal-ps5-0.2.3';
 const SHELL = `${VERSION}-shell`;
 const ASSETS = `${VERSION}-assets`;
 const KEEP = [SHELL, ASSETS];
