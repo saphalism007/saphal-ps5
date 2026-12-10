@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.2.2
+
+A deploy could leave the app showing a blank page, which is worse than any
+bug it was deploying. Fixed three ways.
+
+### Fixed
+
+- **A page you had not opened before a release came up blank.** Each page
+  after the first is a separate file named by a hash of its contents, so a
+  release renames them and removes the old ones. The worker was serving the
+  index it had cached, and that index asks for the old names, so the browser
+  requested a file that was gone, the import failed and React rendered
+  nothing at all. Found on the live site, on the version page, on a phone.
+- **The worker no longer opens stale.** A navigation now gives the network
+  1.5 seconds to return a fresh index and falls back to the cached one. The
+  app still opens with no connection; it no longer opens with an index that
+  points at files the server has deleted.
+- **A failed page now recovers itself.** `src/lib/lazy.ts` clears the caches
+  and reloads once when a page file will not load, which cures a stale cache
+  without the owner knowing anything happened. Once only, because reloading
+  on a file that is genuinely missing would loop forever.
+- **A failed page no longer takes the app with it.** A boundary around the
+  pages shows what went wrong and leaves the menu, search and the rest
+  standing, instead of a white screen with no way back.
+
+### Changed
+
+- Each release now caches under a name carrying its version, so a new worker
+  starts clean rather than inheriting the last one's files.
+
+Tested by building two releases, loading the first, replacing the files
+underneath it and opening a page that was never cached: it recovers onto the
+new build and lands on the right page. Tested again with a file genuinely
+deleted: one reload, then an honest message, no loop.
+
 ## 0.2.1
 
 Text that stops mid-sentence is text you cannot use while a match is

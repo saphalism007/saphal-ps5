@@ -2,27 +2,29 @@ import { Suspense, lazy, useEffect } from 'react';
 import type { GameId } from './types';
 import Layout from './components/Layout';
 import { Link, useRoute, useScrollReset } from './lib/router';
+import { page } from './lib/lazy';
 import { EmptyState, PageHead } from './components/ui';
+import PageBoundary from './components/PageBoundary';
 
 import Home from './pages/Home';
 import GameHub from './pages/GameHub';
 import Controller from './pages/Controller';
 import MoveSection from './pages/MoveSection';
-const Skills = lazy(() => import('./pages/Skills'));
-const Tactics = lazy(() => import('./pages/Tactics'));
-const Formations = lazy(() => import('./pages/Formations'));
-const Training = lazy(() => import('./pages/Training'));
-const Search = lazy(() => import('./pages/Search'));
-const QuickControls = lazy(() => import('./pages/QuickControls'));
-const Setup = lazy(() => import('./pages/Setup'));
-const ProgressPage = lazy(() => import('./pages/Progress'));
-const Saved = lazy(() => import('./pages/Progress').then((m) => ({ default: m.Saved })));
-const Sources = lazy(() => import('./pages/Sources'));
-const Guides = lazy(() => import('./pages/Guides'));
-const SettingsAll = lazy(() => import('./pages/Settings'));
-const SettingsGroup = lazy(() => import('./pages/Settings').then((m) => ({ default: m.SettingsGroup })));
-const Cheats = lazy(() => import('./pages/Cheats'));
-const Version = lazy(() => import('./pages/Version'));
+const Skills = lazy(page(() => import('./pages/Skills')));
+const Tactics = lazy(page(() => import('./pages/Tactics')));
+const Formations = lazy(page(() => import('./pages/Formations')));
+const Training = lazy(page(() => import('./pages/Training')));
+const Search = lazy(page(() => import('./pages/Search')));
+const QuickControls = lazy(page(() => import('./pages/QuickControls')));
+const Setup = lazy(page(() => import('./pages/Setup')));
+const ProgressPage = lazy(page(() => import('./pages/Progress')));
+const Saved = lazy(page(() => import('./pages/Progress').then((m) => ({ default: m.Saved }))));
+const Sources = lazy(page(() => import('./pages/Sources')));
+const Guides = lazy(page(() => import('./pages/Guides')));
+const SettingsAll = lazy(page(() => import('./pages/Settings')));
+const SettingsGroup = lazy(page(() => import('./pages/Settings').then((m) => ({ default: m.SettingsGroup }))));
+const Cheats = lazy(page(() => import('./pages/Cheats')));
+const Version = lazy(page(() => import('./pages/Version')));
 
 import {
   ATTACKING, CELEBRATIONS, DEFENDING, DEFENDING_MISTAKES, DRIBBLING, FC27_DRILLS,
@@ -53,7 +55,9 @@ export default function App() {
 
   return (
     <Layout>
-      <Suspense fallback={<PageSkeleton />}>{render(route.parts)}</Suspense>
+      <PageBoundary routeKey={route.parts.join('/')}>
+        <Suspense fallback={<PageSkeleton />}>{render(route.parts)}</Suspense>
+      </PageBoundary>
     </Layout>
   );
 }

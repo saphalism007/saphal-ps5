@@ -1,5 +1,5 @@
 /// <reference types="vitest" />
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -22,6 +22,20 @@ function versionFile() {
         fileName: 'version.json',
         source: JSON.stringify({ version: pkg.version, builtAt: BUILT_AT }, null, 2),
       });
+    },
+    /*
+      The service worker is copied from public/ untouched by the bundler, so
+      its cache names would be identical in every release and a new worker
+      would inherit the previous one's files. Stamping the release into the
+      names means the worker installed by this build starts from nothing and
+      drops what the last one kept, which is what its activate step already
+      does to caches it does not recognise.
+    */
+    closeBundle() {
+      const sw = 'dist/sw.js';
+      if (!existsSync(sw)) return;
+      const src = readFileSync(sw, 'utf8');
+      writeFileSync(sw, src.replace(/saphal-ps5-v1/g, `saphal-ps5-${pkg.version}`));
     },
   };
 }

@@ -107,10 +107,21 @@ that account and none of them are ours.
 
 `version.json` is emitted at build time by a plugin in `vite.config.ts`, and
 `src/lib/update.ts` compares it against `__APP_VERSION__` compiled into the
-bundle. That comparison is the whole update check. `public/sw.js` serves the
-app from cache so it opens with no network wait, and Update now tells the
-waiting worker to step aside. Bump the version in `package.json` for every
-release, or the check has nothing to compare.
+bundle. That comparison is the whole update check. `public/sw.js` gives the
+network 1.5 seconds to return a fresh `index.html` and falls back to the
+cached one, so the app still opens offline but never opens stale. It must not
+go back to serving the cache first: the index names every page file by a
+content hash, a deploy renames them, and a stale index therefore asks for
+files that are gone. Update now tells the waiting worker to step aside. Bump
+the version in `package.json` for every release, or the check has nothing to
+compare.
+
+A page whose file has gone is handled twice over, because it must never show
+a blank screen. `src/lib/lazy.ts` wraps every lazy page: on a failed import
+it clears the caches and reloads once, which cures the ordinary cause.
+`src/components/PageBoundary.tsx` catches what survives that, so one dead
+page never unmounts the whole app. Keep both, and keep the single retry:
+reloading again on a file that is genuinely missing loops forever.
 
 The service worker is skipped on localhost. Never remove that guard, or a dev
 session will serve a cached bundle and you will spend an hour debugging a
