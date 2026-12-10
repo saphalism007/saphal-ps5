@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { Camera, Download, ImageOff, Info, Upload } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Camera, Download, ImageOff, Info, Upload, X } from 'lucide-react';
 import { GEAR, photoSrc } from '../content/gear';
 import { Button, PageHead, Panel, Pill, cx } from '../components/ui';
 import { actions, useSaved } from '../lib/store';
@@ -15,6 +15,7 @@ import { actions, useSaved } from '../lib/store';
 
 export default function Setup() {
   const saved = useSaved();
+  const [viewing, setViewing] = useState<{ file: string; alt: string } | null>(null);
 
   return (
     <div>
@@ -46,8 +47,14 @@ export default function Setup() {
               {/* ------------------------------------------------- photographs */}
               <div className="border-b border-line/8 p-4 lg:border-b-0 lg:border-r">
                 <div className={cx('grid gap-2', item.photos.length > 1 && 'grid-cols-2')}>
-                  {item.photos.map((file) => (
-                    <Photo key={file} file={file} alt={item.name} />
+                  {item.photos.map((file, i) => (
+                    <Photo
+                      key={file}
+                      file={file}
+                      alt={item.name}
+                      className={item.photos.length > 2 && i === 0 ? 'col-span-2' : undefined}
+                      onOpen={setViewing}
+                    />
                   ))}
                 </div>
                 <p className="mt-3 text-[0.74rem] leading-relaxed text-faint">
@@ -119,18 +126,63 @@ export default function Setup() {
       </div>
 
       <Backup />
+
+      {viewing && <Lightbox file={viewing.file} alt={viewing.alt} onClose={() => setViewing(null)} />}
+    </div>
+  );
+}
+
+/* --------------------------------------------------------------- lightbox */
+
+function Lightbox({ file, alt, onClose }: { file: string; alt: string; onClose: () => void }) {
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') onClose();
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center p-4 sm:p-10">
+      <button
+        type="button"
+        aria-label="Close the picture"
+        onClick={onClose}
+        className="absolute inset-0 bg-[#04060a]/90"
+      />
+      <img
+        src={photoSrc(file)}
+        alt={alt}
+        className="animate-rise relative max-h-full w-auto max-w-full rounded-xl2 border border-line/14 object-contain"
+      />
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close the picture"
+        className="absolute right-5 top-5 rounded-lg border border-line/20 bg-surface/90 p-2 text-muted transition-colors hover:text-ink"
+      >
+        <X size={17} />
+      </button>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------- photo */
 
-function Photo({ file, alt }: { file: string; alt: string }) {
+function Photo({
+  file, alt, className, onOpen,
+}: {
+  file: string;
+  alt: string;
+  className?: string;
+  onOpen: (p: { file: string; alt: string }) => void;
+}) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
     return (
-      <div className="grid aspect-[4/3] place-items-center rounded-xl border border-dashed border-line/14 bg-sunken/40 p-4 text-center">
+      <div className={cx('grid aspect-[4/3] place-items-center rounded-xl border border-dashed border-line/14 bg-sunken/40 p-4 text-center', className)}>
         <div>
           <ImageOff size={18} className="mx-auto mb-2 text-faint" aria-hidden />
           <p className="text-[0.74rem] leading-relaxed text-faint">
@@ -144,13 +196,23 @@ function Photo({ file, alt }: { file: string; alt: string }) {
   }
 
   return (
-    <img
-      src={photoSrc(file)}
-      alt={`${alt}, own photograph`}
-      loading="lazy"
-      onError={() => setFailed(true)}
-      className="aspect-[4/3] w-full rounded-xl border border-line/10 object-cover"
-    />
+    <button
+      type="button"
+      onClick={() => onOpen({ file, alt: `${alt}, own photograph` })}
+      title="See it full size"
+      className={cx(
+        'group block overflow-hidden rounded-xl border border-line/10 transition-colors hover:border-accent/40',
+        className,
+      )}
+    >
+      <img
+        src={photoSrc(file)}
+        alt={`${alt}, own photograph`}
+        loading="lazy"
+        onError={() => setFailed(true)}
+        className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+      />
+    </button>
   );
 }
 

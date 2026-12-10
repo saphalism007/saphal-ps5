@@ -3,14 +3,17 @@
 Drop your own pictures in this folder. The My Setup page looks for these
 file names and shows an empty frame until the file is there:
 
-| File | Shown on |
-| --- | --- |
-| `console-1.jpg`, `console-2.jpg` | PlayStation 5 |
-| `controller-1.jpg`, `controller-2.jpg` | DualSense controller |
-| `monitor-1.jpg` | Monitor |
-| `audio-1.jpg` | Speakers and audio |
-| `setup-1.jpg`, `setup-2.jpg` | Desk and seating |
-| `accessories-1.jpg` | Accessories |
+| File | Shown on | There yet |
+| --- | --- | --- |
+| `console-1.jpg` | PlayStation 5 | yes |
+| `controller-1.jpg` | DualSense controller | yes |
+| `monitor-1.jpg` | Monitor | yes |
+| `audio-1.jpg`, `audio-2.jpg`, `audio-3.jpg` | Speakers and audio | yes |
+| `setup-1.jpg` | Desk and seating | yes |
+| `accessories-1.jpg` | Accessories | not yet |
+
+To add another picture to a card, drop the file in and add its name to that
+item's `photos` list in `src/content/gear.ts`.
 
 Any image format a browser can show works. If you prefer `.png` or `.webp`,
 change the file names in `src/content/gear.ts` to match.

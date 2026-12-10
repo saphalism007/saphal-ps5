@@ -14,3 +14,6 @@ dev-dist/
 # The owner's own setup photographs. Personal, and large.
 public/photos/*
 !public/photos/README.md
+
+# The full size originals the page copies are made from.
+Pictures/

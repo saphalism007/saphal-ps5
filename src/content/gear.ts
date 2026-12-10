@@ -21,7 +21,7 @@ export const GEAR: GearItem[] = [
     id: 'console',
     name: 'PlayStation 5',
     kind: 'Console',
-    photos: ['console-1.jpg', 'console-2.jpg'],
+    photos: ['console-1.jpg'],
     fields: [
       { id: 'model', label: 'Model', value: '', editable: true },
       { id: 'storage', label: 'Storage', value: '', editable: true },
@@ -30,13 +30,13 @@ export const GEAR: GearItem[] = [
       { id: 'firmware', label: 'System software', value: '', editable: true },
     ],
     note:
-      'Model and storage are left blank on purpose. Fill them in from Settings, System, Console Information rather than from a photograph.',
+      'Model and storage are left blank on purpose. Fill them in from Settings, System, Console Information rather than from a photograph. The label in the picture carries your serial number, so think before sharing that image anywhere.',
   },
   {
     id: 'controller',
     name: 'DualSense wireless controller',
     kind: 'Controller',
-    photos: ['controller-1.jpg', 'controller-2.jpg'],
+    photos: ['controller-1.jpg'],
     fields: [
       { id: 'colour', label: 'Colour', value: '', editable: true },
       { id: 'count', label: 'How many', value: '', editable: true },
@@ -64,13 +64,13 @@ export const GEAR: GearItem[] = [
       { id: 'cable', label: 'Cable in use', value: '', editable: true },
     ],
     note:
-      'Nothing here is guessed from the photograph. Panel size, refresh rate and HDR support are all things a picture cannot tell you, so they are blank until you fill them in.',
+      'The box in the photograph names the monitor and prints its headline figures. None of them are copied in here, because what the box claims and what the PlayStation 5 actually drives over your cable are two different things. Fill these in from the monitor\u2019s own menu and from Settings, Screen and Video on the console.',
   },
   {
     id: 'audio',
     name: 'Speakers and audio',
     kind: 'Audio',
-    photos: ['audio-1.jpg'],
+    photos: ['audio-1.jpg', 'audio-2.jpg', 'audio-3.jpg'],
     fields: [
       { id: 'speakers', label: 'Speakers', value: '', editable: true },
       { id: 'connection', label: 'How they connect', value: '', editable: true },
@@ -78,13 +78,14 @@ export const GEAR: GearItem[] = [
       { id: 'output', label: 'PS5 audio output setting', value: '', editable: true },
       { id: '3d-audio', label: '3D audio', value: '', editable: true },
     ],
-    note: 'Audio gear is almost impossible to identify reliably from a photograph, so none of it is pre-filled.',
+    note:
+      'The box names the speakers, but a picture cannot show what they are plugged into, and on a PlayStation 5 that is the part that matters. Note where the cable actually goes.',
   },
   {
     id: 'desk',
     name: 'Desk and seating',
     kind: 'Space',
-    photos: ['setup-1.jpg', 'setup-2.jpg'],
+    photos: ['setup-1.jpg'],
     fields: [
       { id: 'desk', label: 'Desk', value: '', editable: true },
       { id: 'chair', label: 'Chair', value: '', editable: true },
