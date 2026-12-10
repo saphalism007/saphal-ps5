@@ -1,4 +1,6 @@
 {
-  "version": "0.2.3",
-  "builtAt": "2026-12-10T15:45:12.277Z"
+  "version": "0.2.4",
+  "builtAt": "2026-12-10T16:03:11.201Z",
+  "commit": "5ab5187",
+  "note": "Keep the app up to date on its own, and reconcile properly"
 }
