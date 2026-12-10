@@ -90,7 +90,11 @@ describe('the setup page', () => {
   it('leaves every owner specific field blank and editable', () => {
     for (const item of GEAR) {
       for (const f of item.fields) {
-        if (f.editable) {
+        if (f.editable && f.confirmed) {
+          // The owner confirmed this one, so it may carry a value and must say where it came from.
+          expect(f.value.length, `${item.id}.${f.id} is confirmed but empty`).toBeGreaterThan(0);
+          expect(f.confirmedFrom, `${item.id}.${f.id} does not say where it came from`).toBeTruthy();
+        } else if (f.editable) {
           expect(f.value, `${item.id}.${f.id} pre-fills an owner specific value`).toBe('');
         } else {
           expect(f.value.length, `${item.id}.${f.id} is fixed but empty`).toBeGreaterThan(0);

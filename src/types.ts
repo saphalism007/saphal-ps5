@@ -290,7 +290,20 @@ export type GameMeta = {
 
 /* -------------------------------------------------------- equipment (setup) */
 
-export type GearField = { id: string; label: string; value: string; editable: boolean };
+export type GearField = {
+  id: string;
+  label: string;
+  value: string;
+  editable: boolean;
+  /*
+    Set only where the owner has confirmed the value themselves. An editable
+    field may carry a value only with this flag, and the tests enforce it,
+    so nothing can quietly appear on this page from reading a photograph.
+  */
+  confirmed?: true;
+  /** Where a confirmed value came from, shown beside it. */
+  confirmedFrom?: string;
+};
 
 export type GearItem = {
   id: string;

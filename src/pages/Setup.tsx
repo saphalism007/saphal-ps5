@@ -72,23 +72,35 @@ export default function Setup() {
                 <div className="space-y-3">
                   {item.fields.map((f) => {
                     const key = `${item.id}.${f.id}`;
-                    const value = f.editable ? (saved.gearFields[key] ?? '') : f.value;
+                    /*
+                      A confirmed value is the starting point rather than a
+                      fixed one: the owner can still type over it, and what
+                      they type wins from then on.
+                    */
+                    const value = f.editable ? (saved.gearFields[key] ?? f.value) : f.value;
                     return (
-                      <div key={f.id} className="grid gap-1.5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-center">
+                      <div key={f.id} className="grid gap-1.5 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:items-start">
                         <label
                           htmlFor={`gear-${key}`}
-                          className="text-[0.8rem] font-medium uppercase tracking-wider text-faint"
+                          className="text-[0.74rem] font-medium uppercase tracking-wider text-faint sm:pt-2.5"
                         >
                           {f.label}
                         </label>
                         {f.editable ? (
-                          <input
-                            id={`gear-${key}`}
-                            value={value}
-                            onChange={(e) => actions.setGearField(item.id, f.id, e.target.value)}
-                            placeholder="Not set"
-                            className="w-full rounded-lg border border-line/12 bg-sunken/70 px-3 py-2 text-[0.86rem] text-ink placeholder:text-faint focus:border-accent/40 focus:outline-none"
-                          />
+                          <span className="block">
+                            <input
+                              id={`gear-${key}`}
+                              value={value}
+                              onChange={(e) => actions.setGearField(item.id, f.id, e.target.value)}
+                              placeholder="Not set"
+                              className="w-full rounded-lg border border-line/12 bg-sunken/70 px-3 py-2 text-[0.86rem] text-ink placeholder:text-faint focus:border-accent/40 focus:outline-none"
+                            />
+                            {f.confirmedFrom && saved.gearFields[key] === undefined && (
+                              <span className="mt-1 block text-[0.72rem] text-faint">
+                                From {f.confirmedFrom}, not measured. Type over it once you have checked.
+                              </span>
+                            )}
+                          </span>
                         ) : (
                           <p className="text-[0.86rem] text-muted">{f.value}</p>
                         )}

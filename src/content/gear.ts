@@ -7,9 +7,10 @@ import type { GearItem } from '../types';
 
   1. No specification is invented. A field is only pre-filled where the item
      itself is a known product with a published figure, such as the DualSense
-     battery. Everything that would depend on reading a photograph, model
-     numbers, panel sizes, speaker models, cable types, is left blank and
-     editable so the owner fills it in.
+     battery, or where the owner has confirmed the value themselves, in which
+     case it carries `confirmed` and says where it came from. Everything else
+     that would depend on reading a photograph is left blank and editable so
+     the owner fills it in. The tests enforce this.
 
   2. Photographs are the owner's own. Each item names the files it expects
      under public/photos. Until a file is there the card shows a placeholder
@@ -54,17 +55,35 @@ export const GEAR: GearItem[] = [
     kind: 'Display',
     photos: ['monitor-1.jpg'],
     fields: [
-      { id: 'make', label: 'Make and model', value: '', editable: true },
-      { id: 'size', label: 'Size', value: '', editable: true },
-      { id: 'resolution', label: 'Resolution', value: '', editable: true },
-      { id: 'refresh', label: 'Refresh rate', value: '', editable: true },
+      {
+        id: 'make', label: 'Make and model', value: 'MSI Optix G27CQ4',
+        editable: true, confirmed: true, confirmedFrom: 'the box',
+      },
+      {
+        id: 'size', label: 'Size', value: '27 inch, 1500R curve',
+        editable: true, confirmed: true, confirmedFrom: 'the box',
+      },
+      {
+        id: 'resolution', label: 'Resolution', value: '2560 by 1440',
+        editable: true, confirmed: true, confirmedFrom: 'the box',
+      },
+      {
+        id: 'refresh', label: 'Refresh rate', value: '165 Hz',
+        editable: true, confirmed: true, confirmedFrom: 'the box',
+      },
       { id: 'hdr', label: 'HDR', value: '', editable: true },
-      { id: 'vrr', label: 'Variable refresh rate', value: '', editable: true },
-      { id: 'input-lag', label: 'Game mode and input lag', value: '', editable: true },
+      {
+        id: 'vrr', label: 'Variable refresh rate', value: 'AMD FreeSync',
+        editable: true, confirmed: true, confirmedFrom: 'the box',
+      },
+      {
+        id: 'input-lag', label: 'Game mode and input lag', value: '1 ms response',
+        editable: true, confirmed: true, confirmedFrom: 'the box',
+      },
       { id: 'cable', label: 'Cable in use', value: '', editable: true },
     ],
     note:
-      'The box in the photograph names the monitor and prints its headline figures. None of them are copied in here, because what the box claims and what the PlayStation 5 actually drives over your cable are two different things. Fill these in from the monitor\u2019s own menu and from Settings, Screen and Video on the console.',
+      'These came off the box, at your word, and they are what the box claims rather than what you are getting. Three of them need a second look. A PlayStation 5 sends at most 120 Hz, so the 165 is headroom you cannot use: Video Output Information on the console tells you the real number. FreeSync does nothing until VRR is also on at the console. And a 1 ms response time is not input lag, which is Game Mode in the monitor\u2019s own menu. HDR and the cable are still blank because a box cannot answer either one.',
   },
   {
     id: 'audio',
@@ -72,14 +91,22 @@ export const GEAR: GearItem[] = [
     kind: 'Audio',
     photos: ['audio-1.jpg', 'audio-2.jpg', 'audio-3.jpg'],
     fields: [
-      { id: 'speakers', label: 'Speakers', value: '', editable: true },
-      { id: 'connection', label: 'How they connect', value: '', editable: true },
+      {
+        id: 'speakers', label: 'Speakers',
+        value: 'Havit HV-SK518',
+        editable: true, confirmed: true, confirmedFrom: 'the box',
+      },
+      {
+        id: 'connection', label: 'How they connect',
+        value: 'USB power, 3.5 mm jack',
+        editable: true, confirmed: true, confirmedFrom: 'the box',
+      },
       { id: 'headset', label: 'Headset', value: '', editable: true },
       { id: 'output', label: 'PS5 audio output setting', value: '', editable: true },
       { id: '3d-audio', label: '3D audio', value: '', editable: true },
     ],
     note:
-      'The box names the speakers, but a picture cannot show what they are plugged into, and on a PlayStation 5 that is the part that matters. Note where the cable actually goes.',
+      'The box rates them at 3 W by 2 RMS into 4 ohm, over 90 Hz to 20 kHz, which is small desk speaker territory and worth knowing before you blame the console for thin sound. The speakers and the way they connect come from the box, filled in at your word. What the box cannot show is where that 3.5 mm jack actually ends up, and on a PlayStation 5 that is the part that matters: into the monitor, into a headset socket on the controller, or into something else. Note it here once you have looked.',
   },
   {
     id: 'desk',

@@ -21,8 +21,12 @@ no analytics, no network calls at runtime.
    FC 27 mechanics. GTA V mechanics are not GTA VI mechanics. Use
    `carried-over` and say so.
 4. **Do not invent the owner's equipment.** Nothing on the My Setup page may
-   be read off a photograph. Owner specific fields stay blank and editable.
-   The tests enforce this too.
+   be read off a photograph on your own initiative. Owner specific fields stay
+   blank and editable until the owner confirms a value themselves, and a
+   confirmed field carries `confirmed: true` and a `confirmedFrom` saying
+   where the value came from. The tests enforce both halves: an editable field
+   is blank unless confirmed, and a confirmed one must say its source. The
+   owner can still type over any of them, and what they type wins.
 5. **No stock photographs.** The setup page shows an empty frame until the
    owner's own file is in `public/photos/`.
 6. **Do not publish to GitHub without being asked**, and never touch another
