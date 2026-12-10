@@ -413,7 +413,8 @@ export type ConsoleTip = {
  */
 export type StoryMission = {
   id: string;
-  /** Position within the chapter, counting main missions only. */
+  /** Position in the chapter as you play it, optional missions included,
+      so the number against a mission is where it actually falls. */
   n: number;
   title: string;
   /** One line, as plain as possible, without giving away the turn. */

@@ -80,7 +80,11 @@ way the console writes it.
 mission list, so nothing in it may be marked `official`, and a test enforces
 that. It is two specialist references compared line by line; where they
 differ the difference is recorded rather than resolved, and the three names
-they hold back as spoilers stay held back. The page covers every mission
+they hold back as spoilers stay held back. The three optional missions sit in
+the running order and keep a one word mark: one reference does not list them
+and the other calls them optional, so an unmarked entry would say more than
+either does. A mission's `n` is its position in the chapter with the optional
+ones counted, which a test pins. The page covers every mission
 name until asked, so a chapter `warning` must never name a mission: warnings
 stay visible while the names are covered, because a warning you reach too
 late is no warning. The mission counts are pinned in a test so the data and

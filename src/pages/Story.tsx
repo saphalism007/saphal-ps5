@@ -34,7 +34,7 @@ export default function Story() {
       <PageHead
         eyebrow="Grand Theft Auto VI"
         title="The story"
-        lead="Five chapters and 91 missions, with three more that are optional. Tick them off as you go. Names stay covered until you ask for them."
+        lead="Five chapters and 94 missions in playing order, three of which you can skip. Tick them off as you go. Names stay covered until you ask for them."
       />
 
       {/* Where you are, which works with the names still covered. */}
@@ -118,8 +118,8 @@ function ChapterBlock({
         </div>
         <h2 className="text-lg font-semibold tracking-tight">{chapter.title}</h2>
         <p className="prose-body mt-0.5 text-sm">
-          {chapter.place}. {main} missions
-          {total > main ? `, and ${total - main} optional` : ''}.
+          {chapter.place}. {total} missions
+          {total > main ? `, ${total - main} of them optional` : ''}.
         </p>
 
         {chapter.warning && (

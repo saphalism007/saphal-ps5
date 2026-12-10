@@ -11,8 +11,15 @@ import type { StoryChapter } from '../types';
   They agree on the five chapters, on their settings, and on the name and
   order of every mission. The only difference is that GamesRadar lists three
   optional missions that PC Gamer leaves out, which is the whole reason some
-  counts say 91 and others say 94. Those three are marked optional here
-  rather than quietly folded in.
+  counts say 91 and others say 94.
+
+  Those three sit in the running order, at the place GamesRadar puts them,
+  because that is where you meet them while playing. They keep a one word
+  mark: PC Gamer does not list them at all and GamesRadar calls them
+  optional, so presenting them as plain story missions would state something
+  neither reference does. `n` is therefore the position in the chapter with
+  the optional ones counted, which is why a chapter's last number can be
+  larger than the main mission count.
 
   Three mission names are held back as spoilers by both references, so they
   are held back here too rather than guessed at.
@@ -70,9 +77,9 @@ export const GTA6_STORY: StoryChapter[] = [
       { id: 'gta6-m-2-8', n: 8, title: 'Breakfast Run', gist: 'Jason and Lucia go for waffles.' },
       { id: 'gta6-m-2-9', n: 9, title: 'Coffee Break', gist: 'Jason and Lucia make plans.' },
       { id: 'gta6-m-2-10', n: 10, title: 'Afternoon Delight', gist: 'Jason and Lucia visit a strip club.' },
-      { id: 'gta6-m-2-opt-1', n: 10, title: 'Thrillbillies', optional: true, note: 'Listed by GamesRadar, not by PC Gamer.' },
-      { id: 'gta6-m-2-opt-2', n: 10, title: 'Twist Wrist, Smash, Grab', optional: true, note: 'Listed by GamesRadar, not by PC Gamer.' },
-      { id: 'gta6-m-2-11', n: 11, title: 'Checking Out', gist: 'Jason and Lucia plan ahead.' },
+      { id: 'gta6-m-2-opt-1', n: 11, title: 'Thrillbillies', optional: true, note: 'Listed by GamesRadar, not by PC Gamer.' },
+      { id: 'gta6-m-2-opt-2', n: 12, title: 'Twist Wrist, Smash, Grab', optional: true, note: 'Listed by GamesRadar, not by PC Gamer.' },
+      { id: 'gta6-m-2-11', n: 13, title: 'Checking Out', gist: 'Jason and Lucia plan ahead.' },
     ],
   },
   {
@@ -89,25 +96,25 @@ export const GTA6_STORY: StoryChapter[] = [
       { id: 'gta6-m-3-6', n: 6, title: 'South Leonida Real Estate', gist: 'Lucia has a run-in with M7.' },
       { id: 'gta6-m-3-7', n: 7, title: 'Tyrone', gist: 'Jason asks Tyrone for work.' },
       { id: 'gta6-m-3-8', n: 8, title: 'Here, Kitty Kitty', gist: 'Jason looks for Charles.' },
-      { id: 'gta6-m-3-opt-1', n: 8, title: 'Kitty Litter Labs', optional: true, note: 'Listed by GamesRadar, not by PC Gamer.' },
-      { id: 'gta6-m-3-9', n: 9, title: 'Car Services', gist: 'Lucia does another grand theft auto.', note: 'GamesRadar writes this as Car Service.' },
-      { id: 'gta6-m-3-10', n: 10, title: 'Top Billing', gist: "Jason, Lucia and Dre'Quan see a concert." },
-      { id: 'gta6-m-3-11', n: 11, title: 'Boobie Time', gist: 'Jason drives Boobie around.' },
-      { id: 'gta6-m-3-12', n: 12, title: 'First Impressions', gist: 'Jason and Lucia meet Raul.' },
-      { id: 'gta6-m-3-13', n: 13, title: 'Caught Slipping', gist: 'Jason and Lucia prevent a burglary.' },
-      { id: 'gta6-m-3-14', n: 14, title: 'Crosstown Traffic', gist: 'Lucia tails a gang member.' },
-      { id: 'gta6-m-3-15', n: 15, title: 'Credit Check', gist: 'Raul invites Jason and Lucia to his base.' },
-      { id: 'gta6-m-3-16', n: 16, title: 'Steal the Zorruso for Randy', gist: 'Jason and Lucia steal a high-end car.', note: 'GamesRadar spells it Zorrusso.' },
-      { id: 'gta6-m-3-17', n: 17, title: 'Sinfrontera National Bank', gist: 'Jason and Lucia prepare a heist.' },
-      { id: 'gta6-m-3-18', n: 18, title: 'Security Expert', gist: 'Jason and Lucia meet Nicole.' },
-      { id: 'gta6-m-3-19', n: 19, title: 'Ride or Die', gist: "Jason helps out Dre'Quan." },
-      { id: 'gta6-m-3-20', n: 20, title: 'Company Property', gist: 'Jason and Lucia help with a weapons shipment.' },
-      { id: 'gta6-m-3-21', n: 21, title: 'The Missing Link', gist: 'Lucia goes to a cockfight.' },
-      { id: 'gta6-m-3-22', n: 22, title: 'Safe Word', gist: 'Lucia learns a new skill.' },
-      { id: 'gta6-m-3-23', n: 23, title: 'Cooties', gist: 'Lucia makes a music video.' },
-      { id: 'gta6-m-3-24', n: 24, title: 'Bricked Up', gist: 'Jason and Lucia do some work for Boobie.' },
-      { id: 'gta6-m-3-25', n: 25, title: 'Hidden Charges', gist: 'Jason and Lucia do some prep work.' },
-      { id: 'gta6-m-3-26', n: 26, title: 'The Cartel Heist', gist: 'Jason and Lucia rob a bank.' },
+      { id: 'gta6-m-3-opt-1', n: 9, title: 'Kitty Litter Labs', optional: true, note: 'Listed by GamesRadar, not by PC Gamer.' },
+      { id: 'gta6-m-3-9', n: 10, title: 'Car Services', gist: 'Lucia does another grand theft auto.', note: 'GamesRadar writes this as Car Service.' },
+      { id: 'gta6-m-3-10', n: 11, title: 'Top Billing', gist: "Jason, Lucia and Dre'Quan see a concert." },
+      { id: 'gta6-m-3-11', n: 12, title: 'Boobie Time', gist: 'Jason drives Boobie around.' },
+      { id: 'gta6-m-3-12', n: 13, title: 'First Impressions', gist: 'Jason and Lucia meet Raul.' },
+      { id: 'gta6-m-3-13', n: 14, title: 'Caught Slipping', gist: 'Jason and Lucia prevent a burglary.' },
+      { id: 'gta6-m-3-14', n: 15, title: 'Crosstown Traffic', gist: 'Lucia tails a gang member.' },
+      { id: 'gta6-m-3-15', n: 16, title: 'Credit Check', gist: 'Raul invites Jason and Lucia to his base.' },
+      { id: 'gta6-m-3-16', n: 17, title: 'Steal the Zorruso for Randy', gist: 'Jason and Lucia steal a high-end car.', note: 'GamesRadar spells it Zorrusso.' },
+      { id: 'gta6-m-3-17', n: 18, title: 'Sinfrontera National Bank', gist: 'Jason and Lucia prepare a heist.' },
+      { id: 'gta6-m-3-18', n: 19, title: 'Security Expert', gist: 'Jason and Lucia meet Nicole.' },
+      { id: 'gta6-m-3-19', n: 20, title: 'Ride or Die', gist: "Jason helps out Dre'Quan." },
+      { id: 'gta6-m-3-20', n: 21, title: 'Company Property', gist: 'Jason and Lucia help with a weapons shipment.' },
+      { id: 'gta6-m-3-21', n: 22, title: 'The Missing Link', gist: 'Lucia goes to a cockfight.' },
+      { id: 'gta6-m-3-22', n: 23, title: 'Safe Word', gist: 'Lucia learns a new skill.' },
+      { id: 'gta6-m-3-23', n: 24, title: 'Cooties', gist: 'Lucia makes a music video.' },
+      { id: 'gta6-m-3-24', n: 25, title: 'Bricked Up', gist: 'Jason and Lucia do some work for Boobie.' },
+      { id: 'gta6-m-3-25', n: 26, title: 'Hidden Charges', gist: 'Jason and Lucia do some prep work.' },
+      { id: 'gta6-m-3-26', n: 27, title: 'The Cartel Heist', gist: 'Jason and Lucia rob a bank.' },
     ],
   },
   {

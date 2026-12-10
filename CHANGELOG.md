@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.4.1
+
+### Changed
+
+- **The three optional GTA VI missions now sit in the running order**, at the
+  place GamesRadar puts them, rather than off to one side sharing a number
+  with the mission before them. Chapter 2 runs 1 to 13 with Thrillbillies at
+  11 and Twist Wrist, Smash, Grab at 12. Chapter 3 runs 1 to 27 with Kitty
+  Litter Labs at 9. The number against a mission is now simply where it falls
+  in the chapter as you play it.
+- They keep a one word mark saying they are optional, and the line saying
+  which reference lists them. PC Gamer does not list them at all and
+  GamesRadar calls them optional, so dropping the mark would state as plain
+  story something that neither reference says.
+- A chapter now reads its full count, with the optional ones named
+  separately: Port Gellhorn, 13 missions, 2 of them optional.
+
+The numbering test was rewritten to match: every chapter must run 1 to N with
+the optional missions counted, no gaps and no repeats, and the three optional
+ones are pinned to the positions the reference gives them.
+
 ## 0.4.0
 
 Four new things: recall practice, a cheat sheet, the console itself, and the

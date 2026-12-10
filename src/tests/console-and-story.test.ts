@@ -95,12 +95,29 @@ describe('the GTA VI story list', () => {
     }
   });
 
-  it('numbers the main missions of each chapter from one, without gaps', () => {
+  /*
+    The optional missions sit in the running order rather than beside it, so
+    the number against a mission is its position in the chapter as you play
+    it. That means the sequence must run 1..N with the optional ones counted,
+    and no two missions may share a number.
+  */
+  it('numbers every chapter from one, in order, with no gaps or repeats', () => {
     for (const chapter of GTA6_STORY) {
-      const ns = chapter.missions.filter((m) => !m.optional).map((m) => m.n);
+      const ns = chapter.missions.map((m) => m.n);
       expect(ns, `chapter ${chapter.n} is misnumbered`).toEqual(
         Array.from({ length: ns.length }, (_, i) => i + 1),
       );
     }
+  });
+
+  it('keeps the optional ones in the order the reference gives them', () => {
+    const optional = GTA6_STORY.flatMap((c) =>
+      c.missions.filter((m) => m.optional).map((m) => `${c.n}.${m.n} ${m.title}`),
+    );
+    expect(optional).toEqual([
+      '2.11 Thrillbillies',
+      '2.12 Twist Wrist, Smash, Grab',
+      '3.9 Kitty Litter Labs',
+    ]);
   });
 });
