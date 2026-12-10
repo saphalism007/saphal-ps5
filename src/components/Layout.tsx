@@ -221,6 +221,7 @@ function Sidebar({ className, onNavigate }: { className?: string; onNavigate?: (
           <div>
             <p className="label mb-2 px-3">Everything else</p>
             <div className="space-y-0.5">
+              <NavItem to="/ps5" label="The console" Icon={Monitor} active={within('/ps5')} onNavigate={onNavigate} />
               <NavItem to="/settings" label="Settings to use" Icon={SlidersHorizontal} active={within('/settings')} onNavigate={onNavigate} />
               <NavItem to="/guides" label="PS5 guides" Icon={Library} active={within('/guides')} onNavigate={onNavigate} />
               <NavItem to="/sources" label="Sources" Icon={FileText} active={within('/sources')} onNavigate={onNavigate} />

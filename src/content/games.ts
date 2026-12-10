@@ -75,6 +75,8 @@ export const FC27_SECTIONS: SectionMeta[] = [
   { id: 'guides', game: 'fc27', title: 'Guide library', blurb: 'The owner\u2019s own link library, by topic, pointing at current videos and databases.', icon: 'Library' },
   { id: 'settings', game: 'fc27', title: 'Settings to use', blurb: 'Camera, controls and the options that decide how the game plays.', icon: 'SlidersHorizontal' },
   { id: 'training', game: 'fc27', title: 'Practice centre', blurb: 'Drills with a measurable target, and a path from beginner to advanced.', icon: 'Dumbbell' },
+  { id: 'test', game: 'fc27', title: 'Test me', blurb: 'The app asks for the input and you answer from memory. The only way to find out which ones you actually know.', icon: 'Brain' },
+  { id: 'cheatsheet', game: 'fc27', title: 'Cheat sheet', blurb: 'Every control on one page, with nothing in the way. Made to be scanned mid match, or printed.', icon: 'FileText' },
 ];
 
 export const SECTION_BY_ID = new Map(FC27_SECTIONS.map((s) => [s.id, s]));

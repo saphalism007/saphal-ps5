@@ -64,6 +64,28 @@ worse than none. The system back gesture still does history.
 off the MiniSearch index, and owns its own keyboard shortcuts, so do not add
 a second slash or Cmd K handler elsewhere.
 
+## Practice, sheets, the console and the story
+
+`TestMe` asks for an input and reveals it only when asked, so the answer must
+never be rendered before the reveal. `CheatSheet` is the same data with the
+explanation stripped out, and it prints: the `@media print` block in
+`src/index.css` overrides the palette variables rather than fighting each
+rule, and hides `aside`, `header`, `nav` and anything marked `print-hide`.
+
+`src/content/ps5.ts` is the console itself, as `ConsoleTip` entries. Every
+entry is from a PlayStation support page and the menu path is written the
+way the console writes it.
+
+`src/content/gta6-story.ts` is the GTA VI story. Rockstar publishes no
+mission list, so nothing in it may be marked `official`, and a test enforces
+that. It is two specialist references compared line by line; where they
+differ the difference is recorded rather than resolved, and the three names
+they hold back as spoilers stay held back. The page covers every mission
+name until asked, so a chapter `warning` must never name a mission: warnings
+stay visible while the names are covered, because a warning you reach too
+late is no warning. The mission counts are pinned in a test so the data and
+the prose cannot drift apart.
+
 ## Content is a database, not prose
 
 All tutorials live in `src/content/` as typed objects. The controller

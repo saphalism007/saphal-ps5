@@ -23,6 +23,9 @@ export type Saved = {
   recentSearches: string[];
   /** Controller settings the owner has told the app about. */
   prefs: Record<string, string>;
+  /** Story mission ids the owner has finished. Added after the first release,
+      so it is read with a default rather than assumed to be there. */
+  storyDone: string[];
 };
 
 const EMPTY: Saved = {
@@ -33,6 +36,7 @@ const EMPTY: Saved = {
   gearFields: {},
   recentSearches: [],
   prefs: {},
+  storyDone: [],
 };
 
 export function read(): Saved {
@@ -53,6 +57,7 @@ function readStored(): Saved {
       gearFields: parsed.gearFields ?? {},
       recentSearches: parsed.recentSearches ?? [],
       prefs: parsed.prefs ?? {},
+      storyDone: parsed.storyDone ?? [],
     };
   } catch {
     // A corrupt value must not take the app down.
@@ -97,6 +102,16 @@ export const actions = {
   },
   toggleDrill(id: string) {
     commit({ ...state, drillsDone: toggleIn(state.drillsDone, id) });
+  },
+  toggleStory(id: string) {
+    commit({ ...state, storyDone: toggleIn(state.storyDone, id) });
+  },
+  /** Everything up to and including a mission, for catching up in one go. */
+  setStoryUpTo(ids: string[]) {
+    commit({ ...state, storyDone: [...new Set([...state.storyDone, ...ids])] });
+  },
+  clearStory() {
+    commit({ ...state, storyDone: [] });
   },
   setGearNote(itemId: string, text: string) {
     commit({ ...state, gearNotes: { ...state.gearNotes, [itemId]: text } });

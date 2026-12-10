@@ -1,5 +1,65 @@
 # Changelog
 
+## 0.4.0
+
+Four new things: recall practice, a cheat sheet, the console itself, and the
+GTA VI story as a checklist.
+
+### Added
+
+- **Test me, in all three games.** The app names a move and asks for the
+  input, and you answer before it shows you. Reading a control and
+  remembering it with a controller in your hands are not the same thing, and
+  this is the only way to find out which is which. Filter by section and by
+  difficulty. Getting one right marks it learned, so it counts on the
+  progress page rather than only in the round.
+- **A cheat sheet, in all three games.** Every control on one page, name and
+  input, nothing else. Made for the moment mid match when you cannot
+  remember which trigger it was. It prints to plain black on white with the
+  app's furniture gone, so it can sit beside the console. Carried over and
+  unverified entries keep their marks, because a sheet beside the console is
+  exactly where an unchecked control would do damage.
+- **The console itself**, as its own section. What an M.2 drive has to be
+  before you buy one, what rest mode keeps doing and what each option costs
+  in power, why an overnight download still makes you wait in the morning,
+  setting game defaults once instead of in every game, remapping a button
+  under a game that will not let you, and Safe Mode in order of how much it
+  can cost you. All of it from PlayStation's own support pages, with the
+  menu paths written the way the console writes them.
+- **The GTA VI story, as a checklist.** Five chapters and 91 missions, with
+  three more that are optional. Tick them off as you go.
+
+### How the story list is sourced
+
+Rockstar publishes no mission list, so none of it is marked official. It is
+taken from two specialist references and compared line by line: PC Gamer,
+updated 1 December 2026, and GamesRadar, updated 24 November 2026. They
+agree on the five chapters, their settings, and the name and order of every
+mission. The only difference is that GamesRadar lists three optional
+missions that PC Gamer leaves out, which is the whole of why some counts say
+91 and others say 94. Those three are marked optional rather than quietly
+folded in. Three mission names are held back as spoilers by both references,
+so they are held back here too rather than guessed at.
+
+Mission names stay covered until you ask for them, and the counts and your
+own progress work perfectly well while they are covered. The chapter
+warnings were reworded so that they name no mission, because a warning is
+only useful before you reach it and so has to stay readable while the rest
+is hidden.
+
+### Fixed
+
+- The cheat sheet pushed the page sideways on long inputs, because the input
+  was held on one line next to the name. It wraps underneath instead.
+- Tab titles read Ps5 and Cheatsheet, from a function that only put a
+  capital on the front of the address.
+
+Eleven new tests hold the new content to the same promises as the old:
+nothing claims a source that is not in the register, nothing claims to be
+official without one, a held back name carries no summary and must say why
+it is held back, and the mission counts are pinned so the entries and the
+app's own prose cannot drift apart.
+
 ## 0.3.2
 
 Play worked. You could not tell, which amounts to the same thing.

@@ -25,6 +25,10 @@ const SettingsAll = lazy(page(() => import('./pages/Settings')));
 const SettingsGroup = lazy(page(() => import('./pages/Settings').then((m) => ({ default: m.SettingsGroup }))));
 const Cheats = lazy(page(() => import('./pages/Cheats')));
 const Version = lazy(page(() => import('./pages/Version')));
+const TestMe = lazy(page(() => import('./pages/TestMe')));
+const CheatSheet = lazy(page(() => import('./pages/CheatSheet')));
+const Story = lazy(page(() => import('./pages/Story')));
+const ConsolePage = lazy(page(() => import('./pages/Console')));
 
 import {
   ATTACKING, CELEBRATIONS, DEFENDING, DEFENDING_MISTAKES, DRIBBLING, FC27_DRILLS,
@@ -38,6 +42,21 @@ import DefendingMistakes from './components/DefendingMistakes';
 
 const GAME_IDS: GameId[] = ['fc27', 'gta6', 'mw4'];
 
+/* Route segments whose tab name is not just the segment with a capital on it. */
+const TAB_NAMES: Record<string, string> = {
+  ps5: 'The console',
+  cheatsheet: 'Cheat sheet',
+  setpieces: 'Set pieces',
+  onfoot: 'On foot',
+  test: 'Test me',
+  story: 'The story',
+  quick: 'Quick controls',
+};
+
+function tabName(part: string): string {
+  return TAB_NAMES[part] ?? titleCase(part);
+}
+
 export default function App() {
   const route = useRoute();
   useScrollReset(route.path);
@@ -46,9 +65,9 @@ export default function App() {
     const game = GAME_IDS.includes(route.parts[0] as GameId) ? route.parts[0] : null;
     const section = route.parts[1];
     const title = game
-      ? `${GAME_BY_ID.get(game as GameId)?.shortTitle ?? ''}${section ? ` ${titleCase(section)}` : ''} | Saphal PS5`
+      ? `${GAME_BY_ID.get(game as GameId)?.shortTitle ?? ''}${section ? ` ${tabName(section)}` : ''} | Saphal PS5`
       : route.parts[0]
-        ? `${titleCase(route.parts[0])} | Saphal PS5`
+        ? `${tabName(route.parts[0])} | Saphal PS5`
         : 'Saphal PS5';
     document.title = title;
   }, [route.path]);
@@ -84,6 +103,8 @@ function render(parts: string[]): React.ReactNode {
       return <SettingsAll />;
     case 'version':
       return <Version />;
+    case 'ps5':
+      return <ConsolePage />;
     case 'guides':
       return (
         <Guides
@@ -190,6 +211,10 @@ function fc27Section(section: string): React.ReactNode {
       return <Tactics />;
     case 'formations':
       return <Formations />;
+    case 'test':
+      return <TestMe game="fc27" />;
+    case 'cheatsheet':
+      return <CheatSheet game="fc27" />;
     case 'training':
       return (
         <Training
@@ -270,6 +295,12 @@ function gta6Section(section: string): React.ReactNode {
           note={note}
         />
       );
+    case 'story':
+      return <Story />;
+    case 'test':
+      return <TestMe game="gta6" />;
+    case 'cheatsheet':
+      return <CheatSheet game="gta6" />;
     case 'cheats':
       return <Cheats />;
     case 'guides':
@@ -328,6 +359,10 @@ function mw4Section(section: string): React.ReactNode {
           note={MW4_LAYOUT_NOTE}
         />
       );
+    case 'test':
+      return <TestMe game="mw4" />;
+    case 'cheatsheet':
+      return <CheatSheet game="mw4" />;
     case 'loadouts':
       return (
         <div>

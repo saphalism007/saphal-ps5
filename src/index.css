@@ -171,3 +171,48 @@ p { text-wrap: pretty; }
   .pad-safe-b { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
   .pad-safe-t { padding-top: max(0rem, env(safe-area-inset-top)); }
 }
+
+/*
+  Printing a cheat sheet.
+
+  A sheet beside the console is the point of that page, so printing has to
+  give plain black on white with the app's furniture gone. The palette is
+  built from CSS variables, so the colours are overridden here rather than
+  fought with per rule.
+*/
+@media print {
+  :root,
+  :root[data-theme='light'] {
+    --bg: 255 255 255;
+    --sunken: 255 255 255;
+    --raised: 255 255 255;
+    --ink: 0 0 0;
+    --muted: 40 40 40;
+    --faint: 90 90 90;
+    --line: 140 140 140;
+    --accent: 0 0 0;
+  }
+  /* The app's own chrome: a back control and a search box are no use on paper. */
+  aside,
+  header,
+  nav,
+  .print-hide,
+  [data-print='hide'] {
+    display: none !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #fff;
+  }
+  /* Keep a section and its controls together where the paper allows. */
+  .print-sheet > * {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-sheet ul {
+    column-gap: 2rem;
+  }
+}

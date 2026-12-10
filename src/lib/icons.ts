@@ -1,6 +1,6 @@
 import {
-  Brain, Car, Compass, Crosshair, Dumbbell, Flag, Footprints, Gamepad2, Hand, KeyRound,
-  LayoutGrid, Library, ListChecks, Monitor, Package, PartyPopper, Share2, Shield,
+  Brain, Car, Compass, Crosshair, Dumbbell, FileText, Flag, Footprints, Gamepad2, Hand,
+  KeyRound, LayoutGrid, Library, ListChecks, Monitor, Package, PartyPopper, Share2, Shield,
   ShieldAlert, SlidersHorizontal, Sparkle, Swords, Target, Users, Zap,
   type LucideIcon,
 } from 'lucide-react';
@@ -12,8 +12,8 @@ import {
 */
 
 const ICONS: Record<string, LucideIcon> = {
-  Brain, Car, Compass, Crosshair, Dumbbell, Flag, Footprints, Gamepad2, Hand, KeyRound,
-  LayoutGrid, Library, ListChecks, Monitor, Package, PartyPopper, Share2, Shield,
+  Brain, Car, Compass, Crosshair, Dumbbell, FileText, Flag, Footprints, Gamepad2, Hand,
+  KeyRound, LayoutGrid, Library, ListChecks, Monitor, Package, PartyPopper, Share2, Shield,
   ShieldAlert, SlidersHorizontal, Sparkle, Swords, Target, Users, Zap,
 };
 

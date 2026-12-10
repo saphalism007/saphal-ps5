@@ -370,3 +370,68 @@ export type ModeGuide = {
   note?: string;
   links?: GuideLink[];
 };
+
+/* ------------------------------------------------------- the console itself */
+
+/**
+ * Something about the PS5 as a machine rather than about a game: a setting,
+ * a piece of maintenance, a recovery step. Not a `Move`, because there is no
+ * controller sequence to play and no difficulty to rate, but it carries the
+ * same sourcing because a wrong instruction about storage or Safe Mode costs
+ * more than a wrong instruction about a skill move.
+ */
+export type ConsoleTopic =
+  | 'storage'
+  | 'power'
+  | 'games'
+  | 'accessibility'
+  | 'fixing';
+
+export type ConsoleTip = {
+  id: string;
+  topic: ConsoleTopic;
+  title: string;
+  summary: string;
+  /** Where it lives in the console menus, written as the console writes it. */
+  where?: string;
+  /** The steps, in order, where it is a thing you do rather than a thing to know. */
+  steps?: string[];
+  /** The facts worth having, one per line. */
+  points?: string[];
+  /** Shown as a warning. For anything that deletes data or voids a repair. */
+  caution?: string;
+  verification: Verification;
+  sources?: string[];
+};
+
+/* ------------------------------------------------------------- story mode */
+
+/**
+ * One mission in a game's story. Rockstar publishes no mission list, so this
+ * is specialist reporting rather than official material, and it is spoiler
+ * material by its nature: the page keeps the names hidden until asked.
+ */
+export type StoryMission = {
+  id: string;
+  /** Position within the chapter, counting main missions only. */
+  n: number;
+  title: string;
+  /** One line, as plain as possible, without giving away the turn. */
+  gist?: string;
+  /** Not required to finish the story. */
+  optional?: boolean;
+  /** The name is a spoiler and is held back by the references themselves. */
+  hidden?: boolean;
+  note?: string;
+};
+
+export type StoryChapter = {
+  id: string;
+  n: number;
+  title: string;
+  /** Where it is set. */
+  place: string;
+  missions: StoryMission[];
+  /** Anything that becomes unavailable once the chapter ends. */
+  warning?: string;
+};
