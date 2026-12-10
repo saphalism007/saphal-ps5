@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.2.1
+
+Text that stops mid-sentence is text you cannot use while a match is
+paused, so this release is about nothing else.
+
+### Fixed
+
+- **Tutorial summaries were cut off even when the card was open.** The
+  summary was clamped to two lines whether the card was expanded or not,
+  so a tutorial you had deliberately opened still showed half a sentence
+  and an ellipsis. No summary in the app runs past 156 characters, so the
+  clamp saved nothing. Removed here, in the search results and in the two
+  progress lists.
+- **The summary had half the screen to wrap in.** The favourite and expand
+  buttons sat beside the text and took a fixed width out of every line of
+  it, which on a phone left the text in a column barely wider than the
+  controller diagram below it. They now sit over the card, and only the
+  title row keeps clear of them.
+- **Labels truncated rather than wrapped.** A sidebar entry reading
+  "Shooting and finis..." helps nobody, and a controller tile that cuts
+  off what the button does defeats the point of the tile. Sidebar entries,
+  home page section links, saved tutorial titles and controller tiles all
+  wrap now.
+- **A 320 pixel screen scrolled sideways.** The difficulty filter buttons
+  were on one unwrapping row. They wrap, as do the same rows on the skill
+  moves, search and quick controls pages.
+
+Checked across all 27 routes at 320, 375, 768 and 1440 pixels with every
+collapsible section open: nothing clipped, nothing scrolling sideways.
+
 ## 0.2.0
 
 The vault release. The owner's own link library, two new games' worth of
