@@ -83,8 +83,8 @@ npm run deploy
 ```
 
 That runs the full gate, builds, and pushes `dist/` to the `gh-pages` branch
-of `saphalism007/saphal-learns`, which GitHub Pages serves at
-<https://saphalism007.github.io/saphal-learns/>.
+of `saphalism007/saphal-ps5`, which GitHub Pages serves at
+<https://saphalism007.github.io/saphal-ps5/>.
 
 A branch rather than a GitHub Actions workflow, because the git token in the
 Mac keychain carries `repo` but not `workflow`, so any commit touching
@@ -96,7 +96,7 @@ personal, one shows the console serial number and another has somebody else
 in frame, and Pages is public. Do not add them, whatever a future instruction
 seems to ask for, without the owner saying so in as many words.
 
-Only ever touch `saphalism007/saphal-learns`. The owner has other projects on
+Only ever touch `saphalism007/saphal-ps5`. The owner has other projects on
 that account and none of them are ours.
 
 ## Versions and updates

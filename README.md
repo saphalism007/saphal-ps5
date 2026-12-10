@@ -6,7 +6,7 @@ DualSense rather than written out and left there.
 
 Built for one player, one console and one MacBook. Nothing is sent anywhere.
 
-Live at <https://saphalism007.github.io/saphal-learns/>.
+Live at <https://saphalism007.github.io/saphal-ps5/>.
 
 ## The three games
 
