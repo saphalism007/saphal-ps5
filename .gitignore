@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dev-dist/
+.DS_Store
+*.log
+.vite/
+
+# The git token in the Mac keychain has no `workflow` scope, so a commit that
+# touches this folder is rejected on push. Create the workflow on github.com
+# instead (its contents are in .github/workflows/deploy.yml here), pull it
+# down, then delete these two lines.
+.github/workflows/
+
+# The owner's own setup photographs. Personal, and large.
+public/photos/*
+!public/photos/README.md

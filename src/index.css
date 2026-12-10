@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Saphal PS5 palette.
+  Black, white and PlayStation blue only. Each game adds one restrained accent,
+  set on a wrapper element through --accent so cards inherit it.
+*/
+:root {
+  color-scheme: dark;
+
+  --bg: 6 8 12;
+  --surface: 14 18 26;
+  --raised: 20 26 36;
+  --sunken: 9 12 18;
+  --line: 255 255 255;
+  --ink: 240 245 252;
+  --muted: 150 163 182;
+  --faint: 104 117 136;
+
+  --blue: 0 112 209;
+  --blue-bright: 56 160 255;
+  --blue-deep: 0 61 125;
+  --on-blue: 255 255 255;
+
+  --accent: 56 160 255;
+  --accent-soft: 0 112 209;
+
+  --good: 52 199 123;
+  --warn: 230 170 50;
+  --danger: 232 86 86;
+}
+
+/* Per game accents, applied by the game shell. */
+[data-game='fc27'] { --accent: 56 160 255; --accent-soft: 0 112 209; }
+[data-game='gta6'] { --accent: 236 110 173; --accent-soft: 196 72 140; }
+[data-game='mw4'] { --accent: 214 164 74; --accent-soft: 176 128 48; }
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  min-height: 100dvh;
+  text-rendering: optimizeLegibility;
+}
+
+/* A faint PS5 style glow behind the top of every page. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 48rem;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 42% at 18% -6%, rgb(var(--accent) / 0.17), transparent 68%),
+    radial-gradient(ellipse 55% 38% at 86% -12%, rgb(var(--blue) / 0.13), transparent 70%);
+}
+
+h1, h2, h3, h4 { @apply font-display tracking-tightest; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+:where(a, button, [role='button'], input, select, textarea, summary):focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Scrollbars, dark and slim. */
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--line) / 0.13);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--line) / 0.22); background-clip: content-box; }
+
+@layer components {
+  /* A panel: the standard surface for content across the app. */
+  .panel {
+    @apply rounded-xl2 border border-line/10 bg-surface/80 shadow-soft backdrop-blur-xl;
+  }
+  .panel-raised {
+    @apply rounded-xl2 border border-line/[0.12] bg-raised/85 shadow-lift backdrop-blur-xl;
+  }
+  /* Hairline divider that fades at both ends. */
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(var(--line) / 0.14) 18%, rgb(var(--line) / 0.14) 82%, transparent);
+  }
+  .label {
+    @apply text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-faint;
+  }
+  .prose-body {
+    @apply text-[0.945rem] leading-[1.68] text-muted;
+  }
+  /* Keyboard style chip used for inline button names in running text. */
+  .kbd {
+    @apply inline-flex items-center gap-1 rounded-md border border-line/15 bg-sunken px-1.5 py-0.5 font-mono text-[0.78em] font-medium text-ink;
+  }
+  .link {
+    @apply text-accent underline decoration-accent/30 underline-offset-[3px] transition-colors hover:decoration-accent;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  /* Respects the notch and the home indicator when run as an installed app. */
+  .pad-safe-b { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+  .pad-safe-t { padding-top: max(0rem, env(safe-area-inset-top)); }
+}
