@@ -32,10 +32,51 @@
   --danger: 232 86 86;
 }
 
+/*
+  Light theme.
+
+  The owner asked for both, so the palette is written twice rather than
+  faked with a filter. Same three colours: black, white and PlayStation
+  blue. The accent darkens in light mode, because the bright blue that
+  reads well on near black fails against white.
+*/
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: 247 249 252;
+  --surface: 255 255 255;
+  --raised: 255 255 255;
+  --sunken: 240 243 248;
+  --line: 12 20 34;
+  --ink: 13 19 30;
+  --muted: 86 98 118;
+  --faint: 124 136 156;
+
+  --blue: 0 94 180;
+  --blue-bright: 0 112 209;
+  --blue-deep: 0 61 125;
+  --on-blue: 255 255 255;
+
+  --accent: 0 101 194;
+  --accent-soft: 0 78 153;
+
+  --good: 22 141 80;
+  --warn: 163 110 12;
+  --danger: 198 44 44;
+}
+
 /* Per game accents, applied by the game shell. */
 [data-game='fc27'] { --accent: 56 160 255; --accent-soft: 0 112 209; }
 [data-game='gta6'] { --accent: 236 110 173; --accent-soft: 196 72 140; }
 [data-game='mw4'] { --accent: 214 164 74; --accent-soft: 176 128 48; }
+
+:root[data-theme='light'][data-game='fc27'] { --accent: 0 101 194; --accent-soft: 0 78 153; }
+:root[data-theme='light'][data-game='gta6'] { --accent: 176 38 112; --accent-soft: 143 26 90; }
+:root[data-theme='light'][data-game='mw4'] { --accent: 146 95 10; --accent-soft: 117 74 4; }
+
+/* Lines are drawn from --line at low alpha, which needs more of it on white. */
+:root[data-theme='light'] .panel,
+:root[data-theme='light'] .panel-raised { border-color: rgb(var(--line) / 0.1); }
 
 * { -webkit-tap-highlight-color: transparent; }
 
@@ -67,6 +108,12 @@ body::before {
   background:
     radial-gradient(ellipse 70% 42% at 18% -6%, rgb(var(--accent) / 0.17), transparent 68%),
     radial-gradient(ellipse 55% 38% at 86% -12%, rgb(var(--blue) / 0.13), transparent 70%);
+}
+
+:root[data-theme='light'] body::before {
+  background:
+    radial-gradient(ellipse 70% 42% at 18% -6%, rgb(var(--accent) / 0.08), transparent 68%),
+    radial-gradient(ellipse 55% 38% at 86% -12%, rgb(var(--blue) / 0.06), transparent 70%);
 }
 
 h1, h2, h3, h4 { @apply font-display tracking-tightest; text-wrap: balance; }

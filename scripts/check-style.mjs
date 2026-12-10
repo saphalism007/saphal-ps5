@@ -37,7 +37,10 @@ const BANNED_CHARS = [
 
 /** Words that read as generated text rather than written text. */
 const BANNED_WORDS = [
-  'delve', 'unlock the', 'unlocks the', 'seamless', 'seamlessly', 'leverage',
+  // "unlock" on its own is ordinary game vocabulary here: cheats and
+  // celebrations are literally unlocked. Only the marketing phrasing is out.
+  'delve', 'unlock the power', 'unlock the potential', 'unlock the secrets',
+  'seamless', 'seamlessly', 'leverage',
   'game changer', 'game-changer', 'elevate your', 'empower', 'cutting-edge',
   'in today’s world', 'dive deep', 'deep dive into', 'it’s worth noting',
   'furthermore,', 'moreover,', 'in conclusion',

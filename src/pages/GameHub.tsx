@@ -19,13 +19,19 @@ const OTHER_SECTIONS: Record<string, { id: string; title: string; blurb: string;
     { id: 'driving', title: 'Driving', blurb: 'Handling, handbrake turns and shooting from a vehicle.', icon: 'Car' },
     { id: 'combat', title: 'Combat', blurb: 'Aiming, cover and weapon handling.', icon: 'Crosshair' },
     { id: 'police', title: 'Police and escape', blurb: 'Breaking line of sight and losing a wanted level.', icon: 'ShieldAlert' },
+    { id: 'missions', title: 'Missions and the world', blurb: 'Preparing properly, full completion, and exploring without wasting hours.', icon: 'ListChecks' },
+    { id: 'cheats', title: 'Cheats', blurb: 'What each cheat does, what it costs you, and why this page gives no sequences.', icon: 'KeyRound' },
+    { id: 'guides', title: 'Guide library', blurb: 'Walkthroughs, money, collectibles and secrets, kept current by search.', icon: 'Library' },
+    { id: 'settings', title: 'Settings to use', blurb: 'Control scheme, aiming and sensitivity.', icon: 'SlidersHorizontal' },
   ],
   mw4: [
     { id: 'controller', title: 'Controller guide', blurb: 'Every button on the default layout, with the Tactical differences noted.', icon: 'Gamepad2' },
     { id: 'shooting', title: 'Aiming and shooting', blurb: 'Sights, recoil control, reloading and weapon swaps.', icon: 'Crosshair' },
     { id: 'movement', title: 'Movement', blurb: 'Sprinting, sliding, stance and mantling.', icon: 'Footprints' },
     { id: 'equipment', title: 'Equipment', blurb: 'Lethals, tacticals and killstreaks.', icon: 'Package' },
-    { id: 'loadouts', title: 'Loadouts and settings', blurb: 'Attachments, sensitivity, map awareness and the practice drills.', icon: 'Dumbbell' },
+    { id: 'loadouts', title: 'Loadouts and practice', blurb: 'Attachments, map awareness and the practice drills.', icon: 'Dumbbell' },
+    { id: 'guides', title: 'Guide library', blurb: 'Aim, movement, maps, camos and the current meta.', icon: 'Library' },
+    { id: 'settings', title: 'Settings to use', blurb: 'Button layout, sensitivity, deadzone, field of view and audio.', icon: 'SlidersHorizontal' },
   ],
 };
 

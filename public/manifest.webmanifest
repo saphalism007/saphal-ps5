@@ -1,0 +1,25 @@
+{
+  "name": "Saphal PS5",
+  "short_name": "Saphal PS5",
+  "description": "A personal PlayStation 5 coaching companion for EA Sports FC 27, Grand Theft Auto VI and Call of Duty Modern Warfare 4.",
+  "id": "saphal-ps5",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#06080c",
+  "theme_color": "#06080c",
+  "categories": ["games", "education", "utilities"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Quick controls", "url": "./#/quick" },
+    { "name": "Search", "url": "./#/search" },
+    { "name": "FC 27", "url": "./#/fc27" }
+  ]
+}

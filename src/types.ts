@@ -302,3 +302,58 @@ export type GearItem = {
   fields: GearField[];
   note?: string;
 };
+
+/* ------------------------------------------------------- curated link library */
+
+export type Access = 'free' | 'partly-free' | 'paid';
+
+export type GuideLink = {
+  title: string;
+  what: string;
+  access: Access;
+  url: string;
+  /** Marks a link that always resolves to current videos rather than a fixed page. */
+  live?: boolean;
+};
+
+export type LinkSection = {
+  id: string;
+  game: GameId | 'ps5';
+  title: string;
+  blurb: string;
+  icon: string;
+  links: GuideLink[];
+};
+
+/* ------------------------------------------------------------------ settings */
+
+export type SettingAdvice = {
+  id: string;
+  group: string;
+  /** Where in the menus to find it. */
+  where: string;
+  setting: string;
+  /** What to set it to, or the question to ask yourself. */
+  advice: string;
+  why: string;
+  verification: Verification;
+  sources?: string[];
+  note?: string;
+};
+
+/* --------------------------------------------------------------- mode guides */
+
+export type ModeGuide = {
+  id: string;
+  game: GameId;
+  title: string;
+  blurb: string;
+  /** Short practical points, in the order they matter. */
+  points: string[];
+  /** Things that waste time or money. */
+  avoid?: string[];
+  verification: Verification;
+  sources?: string[];
+  note?: string;
+  links?: GuideLink[];
+};

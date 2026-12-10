@@ -35,7 +35,11 @@ const EMPTY: Saved = {
   prefs: {},
 };
 
-function read(): Saved {
+export function read(): Saved {
+  return state ?? readStored();
+}
+
+function readStored(): Saved {
   if (typeof window === 'undefined') return EMPTY;
   try {
     const raw = window.localStorage.getItem(KEY);
@@ -56,7 +60,7 @@ function read(): Saved {
   }
 }
 
-let state: Saved = read();
+let state: Saved = readStored();
 const listeners = new Set<() => void>();
 
 function commit(next: Saved) {

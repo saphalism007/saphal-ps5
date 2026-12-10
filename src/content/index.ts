@@ -2,9 +2,26 @@ import type { ButtonRole, Drill, LearningPath, Move } from '../types';
 import { FC27_BUTTONS, FC27_DRILL_LIST, FC27_MOVES, FC27_PATH_LIST } from './fc27';
 import { GTA6_BUTTONS, GTA6_MOVES, GTA6_PENDING } from './gta6';
 import { MW4_BUTTONS, MW4_DRILLS, MW4_MOVES, MW4_PENDING } from './mw4';
+import { GTA6_CHEATS, GTA6_CHEAT_FACTS, GTA6_EXTRA_MOVES, GTA6_MODES } from './gta6-extra';
+import { FC27_LINKS } from './links/fc27';
+import { GTA6_LINKS, MW4_LINKS, PS5_LINKS } from './links/others';
+import { SETTING_GROUPS } from './settings';
+import type { LinkSection } from '../types';
+
+export { GTA6_CHEATS, GTA6_CHEAT_FACTS, GTA6_MODES, SETTING_GROUPS };
+
+/** Every curated link section, keyed by the game it belongs to. */
+export const LINK_SECTIONS: LinkSection[] = [...FC27_LINKS, ...GTA6_LINKS, ...MW4_LINKS, ...PS5_LINKS];
+
+export function linksForGame(game: string): LinkSection[] {
+  return LINK_SECTIONS.filter((s) => s.game === game);
+}
+
+/** How many links the library holds, for the dashboard. */
+export const LINK_COUNT = LINK_SECTIONS.reduce((n, s) => n + s.links.length, 0);
 
 /** Every tutorial in the app, across all three games. */
-export const ALL_MOVES: Move[] = [...FC27_MOVES, ...GTA6_MOVES, ...MW4_MOVES];
+export const ALL_MOVES: Move[] = [...FC27_MOVES, ...GTA6_MOVES, ...GTA6_EXTRA_MOVES, ...MW4_MOVES];
 
 /** Every per button guide entry in the app. */
 export const ALL_BUTTON_ROLES: ButtonRole[] = [...FC27_BUTTONS, ...GTA6_BUTTONS, ...MW4_BUTTONS];
@@ -40,4 +57,6 @@ export const TOTALS = {
   drills: ALL_DRILLS.length,
   buttonRoles: ALL_BUTTON_ROLES.length,
   lessons: ALL_MOVES.length + ALL_DRILLS.length,
+  links: LINK_COUNT,
+  settings: SETTING_GROUPS.reduce((n, g) => n + g.items.length, 0),
 };

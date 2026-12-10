@@ -413,4 +413,28 @@ export const SET_PIECES: Move[] = [
     sources: ['ea-pitch-notes-fc27'],
     tags: ['set pieces', 'defending'],
   },
+  {
+    id: 'fc27-set-knuckleball',
+    game: 'fc27', section: 'setpieces', title: 'Knuckleball free kick',
+    aka: ['knuckle ball', 'dipping free kick'],
+    summary: 'A free kick struck with almost no spin, so it moves late and unpredictably in the air.',
+    context: 'setPiece',
+    inputText: 'Aim dead centre, high power',
+    steps: [
+      { stick: { id: 'lstick', dirs: ['up'], press: 'hold', frame: 'absolute' }, label: 'Aim at the centre of the goal', detail: 'Dead centre rather than a corner.', holdMs: 1500 },
+      { buttons: ['circle'], press: 'hold', label: 'High power', detail: 'A knuckleball needs pace to move.', holdMs: 1600 },
+    ],
+    difficulty: 'advanced',
+    timing: 'Best from around the edge of the area or further out, where the ball has room to move.',
+    positioning: 'Central positions. From a wide angle there is nothing to aim at.',
+    whenToUse: ['Central free kicks from distance.', 'Against a keeper who reads curled free kicks well.'],
+    mistakes: [
+      'Aiming at a corner, which defeats the point. A knuckleball cannot be placed precisely.',
+      'Not enough power, which gives a slow, straight ball the keeper catches.',
+    ],
+    example: 'Twenty five yards out and central. Aim just inside a post, maximum power, and let the movement do the rest.',
+    verification: 'community', sources: ['fc27-controls-fifplay', 'fc27-controls-fifauteam'],
+    note: 'The technique is consistently reported but EA has never documented free kick spin types. Practise it in the arena before trying it in a match.',
+    tags: ['fc27', 'set pieces', 'free kicks'],
+  },
 ];

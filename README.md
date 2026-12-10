@@ -10,9 +10,14 @@ Built for one player, one console and one MacBook. Nothing is sent anywhere.
 
 | Game | What it covers |
 | --- | --- |
-| EA Sports FC 27 | The main section. Controller guide, attacking, a passing academy, shooting, defending, skill moves by star rating, set pieces, tactics, six formations and a practice centre. |
-| Grand Theft Auto VI | Controller guide, on foot, driving, combat, and escaping the police. |
-| Call of Duty: Modern Warfare 4 | Controller guide, aiming and shooting, movement, equipment, loadouts and practice drills. |
+| EA Sports FC 27 | The main section. Controller guide, attacking, a passing academy, dribbling, shooting, defending, goalkeeping, skill moves by star rating, set pieces, tactics, six formations, celebrations, a guide library, settings and a practice centre. |
+| Grand Theft Auto VI | Controller guide, on foot, driving, combat, escaping the police, missions, cheats, a guide library and settings. |
+| Call of Duty: Modern Warfare 4 | Controller guide, aiming and shooting, movement, equipment, loadouts, practice drills, a guide library and settings. |
+
+Plus three things that sit above the games: settings worth changing on the
+console and the screen, a link library carried over from the owner's own
+Obsidian vault, and a version page that reconciles what is running on this
+device against what is published.
 
 ## Running it
 
@@ -33,7 +38,35 @@ page opens on a phone or tablet on the same network.
 | `npm run check` | Writing and design gate |
 | `npm test` | Content integrity and search tests |
 
-Run `npm run check && npm test` before every commit.
+Run `npm run check && npm test && npm run build` before every commit.
+
+## Installing it
+
+The app is a progressive web app, so it installs on every device the owner
+uses and opens from cache with no network wait.
+
+| Device | How |
+| --- | --- |
+| MacBook Pro | Safari: File, Add to Dock. Chrome: the install icon in the address bar. |
+| iPad Pro and iPhone | Safari: Share, then Add to Home Screen. |
+| Samsung A54 | Chrome: the menu, then Install app. |
+
+The icon is the same inside the app and on the home screen, because both come
+from the same drawing.
+
+## Light and dark
+
+Three choices in the sidebar: dark, light, and one that follows the system.
+The chosen theme is applied before the first paint by a small script in
+`index.html`, so there is no flash of the wrong colour on open.
+
+## Keeping it current
+
+Every build writes `version.json` beside the app. The version page compares
+it against the version compiled into the running bundle and says plainly
+whether the two agree. If an automatic update has not taken, Update now
+clears the cached copy and loads the published build. Saved tutorials,
+completed lessons and setup notes live separately and are never touched.
 
 ## How accuracy is handled
 

@@ -50,10 +50,19 @@ and the rule never drift apart.
 
 ## Design
 
-Dark only. Black, white and PlayStation blue, with a per game accent set
-through `[data-game]` in `src/index.css`. One icon set only: lucide-react.
+Dark and light, with a third choice that follows the system. The palette is
+written twice in `src/index.css`, under `:root` and `:root[data-theme='light']`,
+never faked with a filter. Black, white and PlayStation blue, with a per game
+accent set through `[data-game]`. The bright blue fails on white, so the light
+palette darkens the accent: change one, change the other. One icon set only:
+lucide-react, through `src/lib/icons.ts`, named imports only, never a wildcard.
 No purple, violet or indigo. No neon glows, no glassmorphism, no rainbow
 accents, no gradient hero text.
+
+The logo lives twice, on purpose: `public/icon.svg` for the installed icon and
+`src/components/Logo.tsx` for the app. They are the same drawing. Change one
+and change the other, or the icon inside the app stops matching the icon on the
+home screen. The PNG icons in `public/` are rendered from the SVG.
 
 The controller diagram uses stacked grown shapes for its highlight, not SVG
 blur filters. Filters misplace the halo inside a scaled viewBox and are
@@ -73,6 +82,19 @@ GitHub Pages through `.github/workflows/deploy.yml`, the same pattern as the
 owner's other projects. The git token in the Mac keychain does not carry the
 `workflow` scope, so the workflow file must be added or edited on github.com
 rather than pushed.
+
+## Versions and updates
+
+`version.json` is emitted at build time by a plugin in `vite.config.ts`, and
+`src/lib/update.ts` compares it against `__APP_VERSION__` compiled into the
+bundle. That comparison is the whole update check. `public/sw.js` serves the
+app from cache so it opens with no network wait, and Update now tells the
+waiting worker to step aside. Bump the version in `package.json` for every
+release, or the check has nothing to compare.
+
+The service worker is skipped on localhost. Never remove that guard, or a dev
+session will serve a cached bundle and you will spend an hour debugging a
+change that did land.
 
 ## Local storage
 

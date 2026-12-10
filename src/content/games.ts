@@ -63,12 +63,17 @@ export const FC27_SECTIONS: SectionMeta[] = [
   { id: 'controller', game: 'fc27', title: 'Controller guide', blurb: 'Every button, in every context. Click one to read what it does.', icon: 'Gamepad2' },
   { id: 'attacking', game: 'fc27', title: 'Attacking', blurb: 'Movement, runs, crossing and breaking a defensive line.', icon: 'Swords' },
   { id: 'passing', game: 'fc27', title: 'Passing academy', blurb: 'Every pass type, when to use it, and how to pass under pressure.', icon: 'Share2' },
+  { id: 'dribbling', game: 'fc27', title: 'Dribbling', blurb: 'Close control, agile dribbling, shielding and beating a defender without a trick.', icon: 'Footprints' },
   { id: 'shooting', game: 'fc27', title: 'Shooting and finishing', blurb: 'Finesse, power, chip, volleys and one on ones.', icon: 'Target' },
   { id: 'defending', game: 'fc27', title: 'Defending', blurb: 'Jockeying, tackling, pressing and protecting a lead.', icon: 'Shield' },
+  { id: 'goalkeeping', game: 'fc27', title: 'Goalkeeping', blurb: 'Rushing out, moving the keeper yourself, saving penalties and starting attacks.', icon: 'Hand' },
   { id: 'skills', game: 'fc27', title: 'Skill moves academy', blurb: 'One to five star moves, with the stick sequence shown step by step.', icon: 'Sparkle' },
   { id: 'setpieces', game: 'fc27', title: 'Set pieces', blurb: 'Free kicks, penalties, corners and throw-ins.', icon: 'Flag' },
   { id: 'tactics', game: 'fc27', title: 'Tactical masterclass', blurb: 'Build-up, pressing, width, depth and how to read an opponent.', icon: 'Brain' },
   { id: 'formations', game: 'fc27', title: 'Formations', blurb: 'Six shapes, with roles, strengths and the matching approach.', icon: 'LayoutGrid' },
+  { id: 'celebrations', game: 'fc27', title: 'Celebrations', blurb: 'Signature, random, running and the FC 27 additions. Plus how to skip one.', icon: 'PartyPopper' },
+  { id: 'guides', game: 'fc27', title: 'Guide library', blurb: 'The owner\u2019s own link library, by topic, pointing at current videos and databases.', icon: 'Library' },
+  { id: 'settings', game: 'fc27', title: 'Settings to use', blurb: 'Camera, controls and the options that decide how the game plays.', icon: 'SlidersHorizontal' },
   { id: 'training', game: 'fc27', title: 'Practice centre', blurb: 'Drills with a measurable target, and a path from beginner to advanced.', icon: 'Dumbbell' },
 ];
 

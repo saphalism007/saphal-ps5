@@ -1,12 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  Bookmark, ChevronRight, FileText, Gamepad2, Home, Menu, Monitor, Search, TrendingUp, Zap,
+  Bookmark, ChevronRight, Download, FileText, Gamepad2, Home, Laptop, Library, Menu, Monitor, Moon,
+  Search, SlidersHorizontal, Sun, TrendingUp, Zap,
 } from 'lucide-react';
 import { GAMES, FC27_SECTIONS } from '../content/games';
 import { icon as resolveIcon } from '../lib/icons';
 import { Link, navigate, useRoute } from '../lib/router';
 import { useSaved } from '../lib/store';
 import { cx } from './ui';
+import Logo from './Logo';
+import { currentChoice, setTheme, type ThemeChoice } from '../lib/theme';
+import { useUpdate } from '../lib/update';
+import { Link as RouterLink } from '../lib/router';
 
 /*
   The shell: a fixed sidebar on a wide screen, a sheet on a narrow one,
@@ -53,6 +58,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       )}
 
       <div className="min-w-0">
+        <UpdateBar />
         <TopBar onMenu={() => setSheet(true)} />
         <main className="mx-auto w-full max-w-[82rem] px-5 pb-24 pt-7 sm:px-7 lg:px-10 lg:pt-10">{children}</main>
         <footer className="pad-safe-b mx-auto w-full max-w-[82rem] border-t border-line/8 px-5 py-7 sm:px-7 lg:px-10">
@@ -156,9 +162,7 @@ function Sidebar({ className, onNavigate }: { className?: string; onNavigate?: (
     <aside className={cx('lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:border-r lg:border-line/8', className)}>
       <div className="flex h-full flex-col px-4 py-5">
         <Link to="/" onNavigate={onNavigate} className="mb-6 flex items-center gap-2.5 px-2">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue text-on-blue">
-            <Gamepad2 size={18} />
-          </span>
+          <Logo size={36} className="shrink-0 rounded-[0.6rem]" />
           <span className="min-w-0">
             <span className="block font-display text-[0.98rem] font-semibold leading-tight text-ink">Saphal PS5</span>
             <span className="block text-[0.68rem] uppercase tracking-[0.14em] text-faint">Command centre</span>
@@ -244,14 +248,30 @@ function Sidebar({ className, onNavigate }: { className?: string; onNavigate?: (
               />
               <NavItem to="/progress" label="Progress" Icon={TrendingUp} active={within('/progress')} onNavigate={onNavigate} />
               <NavItem to="/setup" label="My setup" Icon={Monitor} active={within('/setup')} onNavigate={onNavigate} />
+            </div>
+          </div>
+
+          <div>
+            <p className="label mb-2 px-3">Everything else</p>
+            <div className="space-y-0.5">
+              <NavItem to="/settings" label="Settings to use" Icon={SlidersHorizontal} active={within('/settings')} onNavigate={onNavigate} />
+              <NavItem to="/guides" label="PS5 guides" Icon={Library} active={within('/guides')} onNavigate={onNavigate} />
               <NavItem to="/sources" label="Sources" Icon={FileText} active={within('/sources')} onNavigate={onNavigate} />
+              <NavItem to="/version" label="Version" Icon={Download} active={within('/version')} onNavigate={onNavigate} />
             </div>
           </div>
         </nav>
 
-        <p className="pad-safe-b mt-6 px-3 text-[0.68rem] text-faint">
-          v{__APP_VERSION__}
-        </p>
+        <div className="pad-safe-b mt-6 px-2">
+          <ThemeSwitch />
+          <RouterLink
+            to="/version"
+            onNavigate={onNavigate}
+            className="mt-3 block px-1 text-[0.68rem] text-faint transition-colors hover:text-accent"
+          >
+            v{__APP_VERSION__}
+          </RouterLink>
+        </div>
       </div>
     </aside>
   );
@@ -282,5 +302,63 @@ function NavItem({
         <span className="shrink-0 rounded-full bg-line/10 px-1.5 py-0.5 text-[0.66rem] text-muted">{badge}</span>
       )}
     </Link>
+  );
+}
+
+
+/* ------------------------------------------------------------------ theme */
+
+const THEMES: { id: ThemeChoice; label: string; Icon: typeof Sun }[] = [
+  { id: 'dark', label: 'Dark', Icon: Moon },
+  { id: 'light', label: 'Light', Icon: Sun },
+  { id: 'system', label: 'Auto', Icon: Laptop },
+];
+
+/*
+  Three states rather than a toggle, because Auto is the one most people
+  actually want on a Mac and a toggle cannot express it.
+*/
+function ThemeSwitch() {
+  const [choice, setChoice] = useState<ThemeChoice>(() => currentChoice());
+
+  return (
+    <div className="flex gap-1 rounded-xl border border-line/12 bg-sunken/60 p-1" role="group" aria-label="Appearance">
+      {THEMES.map((t) => (
+        <button
+          key={t.id}
+          type="button"
+          onClick={() => {
+            setTheme(t.id);
+            setChoice(t.id);
+          }}
+          aria-pressed={choice === t.id}
+          title={`${t.label} appearance`}
+          className={cx(
+            'flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-[0.72rem] font-medium transition-colors',
+            choice === t.id ? 'bg-accent/15 text-accent' : 'text-faint hover:text-ink',
+          )}
+        >
+          <t.Icon size={13} />
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* ----------------------------------------------------------------- updates */
+
+/** A quiet line at the top of the page when a newer build is published. */
+export function UpdateBar() {
+  const u = useUpdate();
+  if (u.status !== 'outdated') return null;
+  return (
+    <RouterLink
+      to="/version"
+      className="flex items-center justify-center gap-2 border-b border-accent/25 bg-accent/10 px-4 py-2 text-[0.8rem] font-medium text-accent"
+    >
+      <Download size={13} />
+      A newer version is available. Open the version page to update.
+    </RouterLink>
   );
 }

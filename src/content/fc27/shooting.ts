@@ -694,4 +694,54 @@ export const SHOOTING: Move[] = [
     sources: ['fc27-controls-wiki'],
     tags: ['shooting', 'skill', 'deception'],
   },
+  {
+    id: 'fc27-shot-trivela',
+    game: 'fc27', section: 'shooting', title: 'Trivela, the outside of the boot',
+    aka: ['flair shot', 'outside foot', 'trivela'],
+    summary:
+      'A shot struck with the outside of the foot, which curls the opposite way to a finesse shot. FC 27 calls it a Flair Shot.',
+    context: 'attacking',
+    inputText: 'Hold L2 + Circle',
+    steps: [
+      { buttons: ['l2'], press: 'hold', label: 'Hold L2', detail: 'This turns the shot into a flair shot.', holdMs: 1300 },
+      { buttons: ['l2', 'circle'], press: 'tap', label: 'Hold L2 and press Circle', detail: 'Low to medium power. It is a placed shot.', holdMs: 1600 },
+    ],
+    difficulty: 'advanced',
+    timing: 'When the ball is on the wrong side of your body for a normal shot.',
+    positioning: 'Cutting the other way to a finesse shot: right footer drifting right, left footer drifting left.',
+    whenToUse: [
+      'When a finesse shot would curl away from goal rather than towards it.',
+      'Round a defender who has the normal shooting angle blocked.',
+    ],
+    mistakes: [
+      'Treating it as a better finesse shot. It curls the other way, so it is for the other situation.',
+      'Too much power, which straightens it out.',
+    ],
+    example: 'A right footer coming in from the right. A finesse shot curls away from the far post, a trivela bends into it.',
+    verification: 'community', sources: ['fc27-trivela-futfc', 'fc27-controls-fifplay'],
+    tags: ['fc27', 'shooting', 'advanced'],
+  },
+  {
+    id: 'fc27-shot-bicycle',
+    game: 'fc27', section: 'shooting', title: 'Bicycle kicks and acrobatic finishes',
+    aka: ['overhead kick', 'scissor kick', 'bicycle'],
+    summary:
+      'The spectacular finish from a ball dropping behind you. Whether FC 27 has a dedicated input for it is disputed.',
+    context: 'attacking',
+    inputText: 'Disputed. Try L2 + Circle with the ball dropping behind you',
+    steps: [
+      { stick: { id: 'lstick', dirs: ['down'], press: 'hold', frame: 'facing' }, label: 'Be facing away from goal', detail: 'The ball has to be dropping behind or across you.', holdMs: 1500 },
+      { buttons: ['l2', 'circle'], press: 'tap', label: 'L2 and Circle as it drops', detail: 'Some guides give this input, others say there is no dedicated button.', holdMs: 1600 },
+    ],
+    difficulty: 'advanced',
+    timing: 'As the ball falls to chest height or below, not while it is still high.',
+    positioning: 'Back to goal, inside the six yard area, with the ball coming over your shoulder.',
+    whenToUse: ['A cross that clears the first defender and drops behind you.'],
+    mistakes: ['Trying to force it. If the body position is wrong the player will not attempt it.'],
+    example: 'A deep cross loops over you at the back post with your back to goal. That is the only time this is on.',
+    verification: 'unverified', sources: ['fc27-bicycle-dotesports', 'fc27-controls-fifplay'],
+    note:
+      'Genuinely disputed. One specialist guide gives hold L2 and press Circle, while a FIFPlay based guide says FC 27 has no dedicated bicycle kick button and the animation is chosen by the game from your body position. Both cannot be right, so this is marked unverified rather than guessed at.',
+    tags: ['fc27', 'shooting', 'advanced'],
+  },
 ];

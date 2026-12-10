@@ -1,4 +1,4 @@
-import { ArrowRight, Gamepad2, Search, Star, Target, TrendingUp, Zap } from 'lucide-react';
+import { ArrowRight, Download, Gamepad2, Library, Search, SlidersHorizontal, Star, Target, TrendingUp, Zap } from 'lucide-react';
 import { FC27_SECTIONS, GAMES } from '../content/games';
 import { ALL_MOVES, TOTALS, movesForGame } from '../content';
 import { MOVE_BY_ID } from '../content';
@@ -206,11 +206,61 @@ export default function Home() {
         </Panel>
       </div>
 
+      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        <Shortcut
+          to="/settings"
+          Icon={SlidersHorizontal}
+          title="Settings worth changing"
+          body="Console, screen and all three games. One pass through it is worth more than any tutorial here."
+        />
+        <Shortcut
+          to="/fc27/guides"
+          Icon={Library}
+          title="Guide library"
+          body="Your own link library from the vault, by topic, pointing at whatever is current for this patch."
+        />
+        <Shortcut
+          to="/version"
+          Icon={Download}
+          title="Version"
+          body="What is running here against what is published, and the button that forces an update through."
+        />
+      </div>
+
       <p className={cx('mt-10 text-[0.78rem] text-faint')}>
         <Target size={12} className="mr-1.5 inline" aria-hidden />
-        {ALL_MOVES.length} tutorials, {TOTALS.buttonRoles} per button guides, {TOTALS.drills} practice drills.
+        {ALL_MOVES.length} tutorials, {TOTALS.buttonRoles} per button guides, {TOTALS.drills} practice drills,{' '}
+        {TOTALS.links} curated links, {TOTALS.settings} settings.
         Every entry carries where its information came from.
       </p>
     </div>
+  );
+}
+
+
+/*
+  The small cards under the fold. Same shape as the game cards above, half
+  the weight, so the eye reaches the games first.
+*/
+function Shortcut({
+  to,
+  Icon,
+  title,
+  body,
+}: {
+  to: string;
+  Icon: typeof Zap;
+  title: string;
+  body: string;
+}) {
+  return (
+    <Link
+      to={to}
+      className="group rounded-xl2 border border-line/12 bg-surface p-5 transition-colors hover:border-accent/35"
+    >
+      <Icon size={16} className="mb-3 text-accent" />
+      <p className="font-display text-[1rem] font-semibold group-hover:text-accent">{title}</p>
+      <p className="prose-body mt-1.5 text-[0.85rem]">{body}</p>
+    </Link>
   );
 }

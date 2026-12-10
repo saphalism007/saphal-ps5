@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import type { GameId } from './types';
 import Layout from './components/Layout';
 import { Link, useRoute, useScrollReset } from './lib/router';
@@ -8,21 +8,28 @@ import Home from './pages/Home';
 import GameHub from './pages/GameHub';
 import Controller from './pages/Controller';
 import MoveSection from './pages/MoveSection';
-import Skills from './pages/Skills';
-import Tactics from './pages/Tactics';
-import Formations from './pages/Formations';
-import Training from './pages/Training';
-import Search from './pages/Search';
-import QuickControls from './pages/QuickControls';
-import Setup from './pages/Setup';
-import ProgressPage, { Saved } from './pages/Progress';
-import Sources from './pages/Sources';
+const Skills = lazy(() => import('./pages/Skills'));
+const Tactics = lazy(() => import('./pages/Tactics'));
+const Formations = lazy(() => import('./pages/Formations'));
+const Training = lazy(() => import('./pages/Training'));
+const Search = lazy(() => import('./pages/Search'));
+const QuickControls = lazy(() => import('./pages/QuickControls'));
+const Setup = lazy(() => import('./pages/Setup'));
+const ProgressPage = lazy(() => import('./pages/Progress'));
+const Saved = lazy(() => import('./pages/Progress').then((m) => ({ default: m.Saved })));
+const Sources = lazy(() => import('./pages/Sources'));
+const Guides = lazy(() => import('./pages/Guides'));
+const SettingsAll = lazy(() => import('./pages/Settings'));
+const SettingsGroup = lazy(() => import('./pages/Settings').then((m) => ({ default: m.SettingsGroup })));
+const Cheats = lazy(() => import('./pages/Cheats'));
+const Version = lazy(() => import('./pages/Version'));
 
 import {
-  ATTACKING, DEFENDING, DEFENDING_MISTAKES, FC27_DRILLS, FC27_PATHS, PASSING,
-  SET_PIECES, SHOOTING,
+  ATTACKING, CELEBRATIONS, DEFENDING, DEFENDING_MISTAKES, DRIBBLING, FC27_DRILLS,
+  FC27_PATHS, GOALKEEPING, PASSING, SET_PIECES, SHOOTING,
 } from './content/fc27';
 import { GTA6_MOVES } from './content/gta6';
+import { GTA6_EXTRA_MOVES } from './content/gta6-extra';
 import { MW4_DRILLS, MW4_LAYOUT_NOTE, MW4_MOVES } from './content/mw4';
 import { FC27_SECTIONS, GAME_BY_ID } from './content/games';
 import DefendingMistakes from './components/DefendingMistakes';
@@ -44,7 +51,11 @@ export default function App() {
     document.title = title;
   }, [route.path]);
 
-  return <Layout>{render(route.parts)}</Layout>;
+  return (
+    <Layout>
+      <Suspense fallback={<PageSkeleton />}>{render(route.parts)}</Suspense>
+    </Layout>
+  );
 }
 
 function render(parts: string[]): React.ReactNode {
@@ -65,6 +76,18 @@ function render(parts: string[]): React.ReactNode {
       return <Saved />;
     case 'sources':
       return <Sources />;
+    case 'settings':
+      return <SettingsAll />;
+    case 'version':
+      return <Version />;
+    case 'guides':
+      return (
+        <Guides
+          game="ps5"
+          title="PlayStation 5 and your setup"
+          lead="The console, the controller and the screen. Most of the performance people pay for is lost in these menus."
+        />
+      );
     case 'fc27':
       return second ? fc27Section(second) : <GameHub game="fc27" />;
     case 'gta6':
@@ -103,8 +126,45 @@ function fc27Section(section: string): React.ReactNode {
           lead="Every pass in the game, what makes it different from the one next to it, and when it is the right choice. Work through this one in order."
         />
       );
+    case 'dribbling':
+      return (
+        <MoveSection
+          game="fc27"
+          {...head}
+          moves={DRIBBLING}
+          note="These beat a defender with control rather than with a trick, which is why they work far more often than a skill move does. Nothing here is in EA's notes for this edition, so it is marked as carried over."
+        />
+      );
     case 'shooting':
       return <MoveSection game="fc27" {...head} moves={SHOOTING} />;
+    case 'goalkeeping':
+      return (
+        <MoveSection
+          game="fc27"
+          {...head}
+          moves={GOALKEEPING}
+          note="EA publishes no goalkeeper reference. References agree on rushing out and disagree on which stick moves the keeper manually and on the catch and punch buttons, so those two entries are marked Unverified. Your own controls screen settles both."
+        />
+      );
+    case 'celebrations':
+      return (
+        <MoveSection
+          game="fc27"
+          {...head}
+          moves={CELEBRATIONS}
+          note="The common celebrations are agreed across every reference. The rarer ones are not, and the in game celebration menu lists the exact input for your controller, which is the final word."
+        />
+      );
+    case 'guides':
+      return (
+        <Guides
+          game="fc27"
+          title="FC 27 guide library"
+          lead="Your own link library from the Saphal Knowledge Universe vault, brought into the app and kept in the same shape."
+        />
+      );
+    case 'settings':
+      return <SettingsGroup id="fc27" />;
     case 'defending':
       return (
         <MoveSection game="fc27" {...head} moves={DEFENDING}>
@@ -195,6 +255,29 @@ function gta6Section(section: string): React.ReactNode {
           note={note}
         />
       );
+    case 'missions':
+      return (
+        <MoveSection
+          game="gta6"
+          eyebrow="Grand Theft Auto VI"
+          title="Missions and the world"
+          lead="Preparing properly, going for full completion, and exploring without losing an evening to it."
+          moves={GTA6_EXTRA_MOVES}
+          note={note}
+        />
+      );
+    case 'cheats':
+      return <Cheats />;
+    case 'guides':
+      return (
+        <Guides
+          game="gta6"
+          title="GTA VI guide library"
+          lead="Walkthroughs, money, collectibles and secrets. The game is new, so almost everything worth knowing is still being found."
+        />
+      );
+    case 'settings':
+      return <SettingsGroup id="gta6" />;
     default:
       return <NotFound />;
   }
@@ -247,7 +330,7 @@ function mw4Section(section: string): React.ReactNode {
           <MoveSection
             game="mw4"
             eyebrow="Modern Warfare 4"
-            title="Loadouts and settings"
+            title="Loadouts and practice"
             lead="Attachments, sensitivity and map awareness, then the drills that turn them into habits."
             moves={by('loadouts')}
             note={MW4_LAYOUT_NOTE}
@@ -257,12 +340,40 @@ function mw4Section(section: string): React.ReactNode {
           </div>
         </div>
       );
+    case 'guides':
+      return (
+        <Guides
+          game="mw4"
+          title="Modern Warfare 4 guide library"
+          lead="Aim, movement, maps, camos and the current meta. Patch notes matter more here than in any other game you play."
+        />
+      );
+    case 'settings':
+      return <SettingsGroup id="mw4" />;
     default:
       return <NotFound />;
   }
 }
 
 /* ------------------------------------------------------------------ helpers */
+
+/*
+  Shown while a split off page loads. Shaped like a page head rather than a
+  spinner, so the layout does not jump when the real page arrives.
+*/
+function PageSkeleton() {
+  return (
+    <div className="animate-pulse" aria-hidden>
+      <div className="mb-3 h-3 w-24 rounded bg-line/10" />
+      <div className="mb-4 h-9 w-2/3 max-w-sm rounded bg-line/10" />
+      <div className="mb-10 h-4 w-full max-w-xl rounded bg-line/[0.07]" />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="h-28 rounded-xl2 bg-line/[0.06]" />
+        <div className="h-28 rounded-xl2 bg-line/[0.06]" />
+      </div>
+    </div>
+  );
+}
 
 function NotFound() {
   return (

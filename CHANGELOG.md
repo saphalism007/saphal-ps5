@@ -1,5 +1,51 @@
 # Changelog
 
+## 0.2.0
+
+The vault release. The owner's own link library, two new games' worth of
+guidance, light mode, an installable app and a version page.
+
+### Added
+
+- **Guide library.** Note 39 of the Saphal Knowledge Universe vault, ported
+  into the app and kept in the same shape, plus libraries built out for
+  GTA VI, Modern Warfare 4 and the console itself. Search links are searches
+  rather than fixed videos, so they stay current through a patch.
+- **FC 27: celebrations.** Signature, random, running and the FC 27
+  additions, plus how to skip one, which is the useful one when chasing a
+  game. The combinations guides disagree on are marked unverified rather
+  than guessed at.
+- **FC 27: goalkeeping.** Rushing out, moving the keeper yourself, saving
+  penalties, catching against punching, and distribution.
+- **FC 27: dribbling.** Close control, agile dribbling, shielding, directing
+  a first touch and knocking the ball past a defender.
+- **FC 27: more shots and set pieces.** Trivela, bicycle kicks and the
+  knuckleball free kick.
+- **GTA VI: missions, the world and cheats.** The cheats page names every
+  reported cheat and what it costs, and prints no sequences: references
+  disagree, and a wrong sequence is worse than none.
+- **Settings worth changing.** Thirty entries across the console, the screen
+  and all three games, each a checkbox, each saying where to find it and why
+  it matters.
+- **Light mode**, dark mode, and a third choice that follows the system.
+- **An app icon**, the same drawing inside the app and on the home screen,
+  and a web app manifest so it installs on the MacBook, the iPad, the iPhone
+  and the Samsung.
+- **A service worker**, so the app opens from cache with no network wait and
+  works with no connection at all.
+- **A version page**: what is running here against what is published, when
+  each was built, and an Update now button for when the automatic update did
+  not take.
+
+### Changed
+
+- Routes are split per page, so opening the app loads the dashboard rather
+  than every page in it. Vendor code, the tutorial database and the app are
+  separate chunks, so an update re-downloads only what changed.
+- The style gate no longer bans the word unlock outright. Cheats and
+  celebrations are literally unlocked, and only the marketing phrasing is
+  out.
+
 ## 0.1.0
 
 First working version.
