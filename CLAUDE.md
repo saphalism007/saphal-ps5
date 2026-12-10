@@ -95,6 +95,14 @@ Mac keychain carries `repo` but not `workflow`, so any commit touching
 `.github/workflows` is rejected on push. `.github/workflows/deploy.yml` is
 kept in the project, and gitignored, for the day that token is replaced.
 
+`scripts/deploy.mjs` keeps the previous release's files in `assets/` rather
+than deleting them, and records in `.previous-assets.json` what the next
+deploy should remove, so exactly one generation is ever kept. Do not go back
+to clearing the branch: Pages lets a browser hold `index.html` for ten
+minutes, and a browser holding the old one asks for the old file names. If
+the entry bundle is among them, no app code runs and the screen is blank
+with nothing able to recover it.
+
 `scripts/deploy.mjs` never copies `dist/photos`. The owner's photographs are
 personal, one shows the console serial number and another has somebody else
 in frame, and Pages is public. Do not add them, whatever a future instruction

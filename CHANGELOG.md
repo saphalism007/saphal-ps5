@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.3
+
+The last way a release could blank the screen, closed.
+
+### Fixed
+
+- **A release no longer deletes the files the previous one is still asking
+  for.** Pages lets a browser reuse `index.html` for ten minutes, so someone
+  who opened the app shortly before a release is holding an index that names
+  the old files. Deleting them left that browser asking for a bundle that
+  was gone, and when the missing file is the entry bundle no app code runs
+  at all, which puts the self healing added in 0.2.2 out of reach. The
+  deploy now leaves one generation of files in place, so a stale index still
+  finds everything it needs, the app starts, and the version check offers
+  the update in the ordinary way. One generation only, so the branch does
+  not grow without end.
+
 ## 0.2.2
 
 A deploy could leave the app showing a blank page, which is worse than any
