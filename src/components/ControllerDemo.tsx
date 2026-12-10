@@ -84,13 +84,10 @@ export default function ControllerDemo({ steps, title, cumulative = false, class
     const step = steps[index];
     const wait = (step?.holdMs ?? DEFAULT_HOLD) + GAP;
     timer.current = window.setTimeout(() => {
-      setIndex((i) => {
-        if (i + 1 >= steps.length) {
-          setPlaying(false);
-          return i;
-        }
-        return i + 1;
-      });
+      // Stopping is decided here rather than inside the state updater, which
+      // React is free to run more than once.
+      if (index >= steps.length - 1) setPlaying(false);
+      else setIndex(index + 1);
     }, wait);
     return clear;
   }, [playing, index, steps, clear]);
@@ -133,16 +130,37 @@ export default function ControllerDemo({ steps, title, cumulative = false, class
     [clear, steps.length],
   );
 
+  /*
+    Play from where it makes sense to play from.
+
+    Pressing Play on the last step used to set playing, wait for the step's
+    hold, find there was nowhere to advance to and stop again: the button
+    changed to Pause and back and nothing else happened at all. Sitting on
+    the last step is the normal way to end up looking at a sequence, so that
+    was most of the presses. From the end it now starts again.
+  */
+  const play = useCallback(() => {
+    clear();
+    if (index >= steps.length - 1) setIndex(0);
+    setPlaying(true);
+  }, [clear, index, steps.length]);
+
+  const pause = useCallback(() => {
+    clear();
+    setPlaying(false);
+  }, [clear]);
+
   const replay = useCallback(() => {
     clear();
     setIndex(0);
-    setPlaying(steps.length > 1);
-  }, [clear, steps.length]);
+    setPlaying(true);
+  }, [clear]);
 
   if (steps.length === 0) return null;
 
   const multi = steps.length > 1;
   const held = current?.press === 'hold';
+  const atEnd = index >= steps.length - 1;
 
   return (
     <div className={cx('flex flex-col', className)}>
@@ -172,23 +190,26 @@ export default function ControllerDemo({ steps, title, cumulative = false, class
         <p className="mt-2 font-mono text-[0.76rem] text-accent">{current ? stepText(current) : ''}</p>
       </div>
 
-      {/* Transport. */}
+      {/*
+        Only worth showing when there is a sequence. A single input has
+        nothing to step through, and a row of dead controls under it is the
+        sort of clutter that makes a page look busier than it is.
+      */}
+      {multi && (
       <div className="mt-3 flex items-center justify-between gap-3">
         <div className="flex items-center gap-1.5">
           <Button size="sm" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous step">
             <ChevronLeft size={15} aria-hidden />
           </Button>
-          {multi && (
-            <Button
-              size="sm"
-              variant="solid"
-              onClick={() => (playing ? (clear(), setPlaying(false)) : setPlaying(true))}
-              aria-label={playing ? 'Pause' : 'Play the sequence'}
-            >
-              {playing ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}
-              {playing ? 'Pause' : 'Play'}
-            </Button>
-          )}
+          <Button
+            size="sm"
+            variant="solid"
+            onClick={playing ? pause : play}
+            aria-label={playing ? 'Pause the sequence' : 'Play the sequence'}
+          >
+            {playing ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}
+            {playing ? 'Pause' : atEnd ? 'Play again' : 'Play'}
+          </Button>
           <Button
             size="sm"
             onClick={() => go(index + 1)}
@@ -203,23 +224,22 @@ export default function ControllerDemo({ steps, title, cumulative = false, class
           </Button>
         </div>
 
-        {multi && (
-          <div className="flex items-center gap-1.5" aria-hidden>
-            {steps.map((s, i) => (
-              <button
-                key={`${s.label}-${i}`}
-                type="button"
-                onClick={() => go(i)}
-                title={s.label}
-                className={cx(
-                  'h-1.5 rounded-full transition-all',
-                  i === index ? 'w-6 bg-accent' : 'w-1.5 bg-line/20 hover:bg-line/40',
-                )}
-              />
-            ))}
-          </div>
-        )}
+        <div className="flex items-center gap-1.5" aria-hidden>
+          {steps.map((s, i) => (
+            <button
+              key={`${s.label}-${i}`}
+              type="button"
+              onClick={() => go(i)}
+              title={s.label}
+              className={cx(
+                'h-1.5 rounded-full transition-all',
+                i === index ? 'w-6 bg-accent' : 'w-1.5 bg-line/20 hover:bg-line/40',
+              )}
+            />
+          ))}
+        </div>
       </div>
+      )}
     </div>
   );
 }

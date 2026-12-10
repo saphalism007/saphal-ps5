@@ -32,6 +32,19 @@ no analytics, no network calls at runtime.
 6. **Do not publish to GitHub without being asked**, and never touch another
    repository.
 
+## Cards hold their detail in folds
+
+A move card shows the controller, the step and nothing else expanded. The
+rest lives in `Fold` sections from `src/components/ui.tsx`: How to do it,
+When to use it, Common mistakes, Getting better at it, Where this comes
+from. Only the first opens by default. Adding a new field to `Move` means
+putting it inside one of those, not appending another block to the card, or
+the card goes back to being a wall of text on a phone.
+
+`ControllerDemo` hides its transport when a move has one step, and its Play
+restarts from the beginning when it is already at the end. Both exist
+because the opposite was shipped and looked broken.
+
 ## Getting around
 
 `src/components/Navigation.tsx` holds the back control and the scrolling

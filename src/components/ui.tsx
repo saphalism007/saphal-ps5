@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Check, CircleAlert, FileText, Star, TriangleAlert } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { Check, ChevronDown, CircleAlert, FileText, Star, TriangleAlert } from 'lucide-react';
 import type { Difficulty, Verification } from '../types';
 
 export function cx(...parts: (string | false | null | undefined)[]) {
@@ -254,7 +254,8 @@ export function Bullets({
   tone = 'neutral',
   icon: Icon,
 }: {
-  title: string;
+  /* Optional: inside a fold the section heading is the title already. */
+  title?: string;
   items: string[];
   tone?: 'neutral' | 'good' | 'warn';
   icon?: typeof Check;
@@ -275,6 +276,64 @@ export function Bullets({
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+
+/*
+  A section you open.
+
+  The move cards carry a lot: timing, positioning, when to use it, what
+  goes wrong, two levels of tip, what it combines with and where the whole
+  thing was checked. Laid out flat that is a page of scrolling for whichever
+  part you actually wanted, and on a phone it reads as a wall. Named
+  sections that open make the card an index of itself.
+*/
+export function Fold({
+  title,
+  count,
+  tone = 'neutral',
+  defaultOpen = false,
+  children,
+}: {
+  title: string;
+  /** Shown beside the title, for a section that is a list. */
+  count?: number;
+  tone?: 'neutral' | 'warn';
+  defaultOpen?: boolean;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className="border-t border-line/10 first:border-t-0">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between gap-3 py-3.5 text-left transition-colors hover:text-ink"
+      >
+        <span className="flex min-w-0 items-center gap-2">
+          <span
+            className={cx(
+              'text-[0.9rem] font-semibold leading-snug',
+              tone === 'warn' ? 'text-warn' : 'text-ink',
+            )}
+          >
+            {title}
+          </span>
+          {count !== undefined && count > 0 && (
+            <span className="shrink-0 rounded-full bg-line/10 px-1.5 py-0.5 text-[0.7rem] font-medium tabular-nums text-faint">
+              {count}
+            </span>
+          )}
+        </span>
+        <ChevronDown
+          size={16}
+          className={cx('shrink-0 text-faint transition-transform', open && 'rotate-180')}
+        />
+      </button>
+      {open && <div className="animate-rise pb-4">{children}</div>}
     </div>
   );
 }

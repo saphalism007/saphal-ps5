@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.3.1
+
+Play did nothing, and the tutorial cards put everything on the table at
+once.
+
+### Fixed
+
+- **Play did nothing on the last step of a sequence.** It set itself
+  playing, waited out the step's hold, found there was nowhere to advance
+  to and stopped again, so the button changed to Pause and back and the
+  controller never moved. Sitting on the last step is the ordinary way to
+  end up looking at a sequence, so that was most of the presses. From the
+  end it now starts again, and says Play again so you know it will.
+- **The transport no longer appears where there is nothing to play.** A
+  single input has no steps to walk through, and a row of dead controls
+  under it was clutter.
+- **A stop was decided inside a state updater,** which React is free to run
+  more than once. It is decided outside it now.
+
+### Changed
+
+- **The tutorial detail is in named sections you open.** It used to be laid
+  out flat: timing, positioning, when to use it, common mistakes, a match
+  example, two tips, what it combines with, the sourcing and the buttons,
+  one after another. On a phone that is ten blocks deep, and reaching the
+  one you wanted meant scrolling past nine you did not. It is now How to do
+  it, When to use it, Common mistakes, Getting better at it and Where this
+  comes from, with a count beside the ones that are lists. Only how to do
+  it is open to begin with, because that is what you came for.
+- **The two things you actually do with a tutorial,** marking it learned
+  and saving it, stay out in the open where they were.
+- How it is played, and what it is also called, moved up into one quiet
+  line under the controller rather than sitting as blocks of their own.
+
+Checked on every move section in all three games, in light and dark, on a
+phone and on a desktop. All 44 links in the app were followed: none dead.
+
 ## 0.3.0
 
 Getting around. A way back on every page, a search that answers while you

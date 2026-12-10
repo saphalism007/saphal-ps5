@@ -5,7 +5,8 @@ import { buttonsText } from '../content/controller';
 import { sourcesFor } from '../content/sources';
 import ControllerDemo from './ControllerDemo';
 import {
-  Bullets, Button, DifficultyPill, Kbd, Panel, Pill, Stars, VerificationBadge, VerificationNote, cx,
+  Bullets, Button, DifficultyPill, Fold, Kbd, Panel, Pill, Stars, VerificationBadge,
+  VerificationNote, cx,
 } from './ui';
 import { actions, useSaved } from '../lib/store';
 
@@ -86,74 +87,112 @@ export default function MoveCard({ move, defaultOpen = false }: { move: Move; de
           <div className="grid gap-6 p-4 sm:p-5 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
             <div>
               <ControllerDemo steps={move.steps} title={move.inputText} cumulative={move.steps.length <= 4} />
-              {move.aka && move.aka.length > 0 && (
-                <p className="mt-3 text-[0.78rem] text-faint">Also called: {move.aka.join(', ')}</p>
-              )}
             </div>
 
-            <div className="min-w-0 space-y-5">
-              {move.motion && (
-                <div className="flex flex-wrap gap-2">
-                  <Pill tone="neutral">
-                    {move.motion === 'both' ? 'Standing or running' : move.motion === 'running' ? 'Running only' : 'Standing only'}
-                  </Pill>
-                  {move.combinesWith && move.combinesWith.length > 0 && (
-                    <Pill tone="accent">Combines with {move.combinesWith.length} other moves</Pill>
+            {/*
+              The detail, in named sections you open.
+
+              It used to be laid out flat: timing, positioning, when to use
+              it, mistakes, a match example, two tips, what it combines with,
+              the sourcing and the buttons, one after another. On a phone
+              that is ten blocks deep and you scroll past nine of them to
+              reach whichever one you wanted. Only how to do it is open to
+              begin with, because that is what you came for.
+            */}
+            <div className="min-w-0">
+              {(move.motion || (move.aka && move.aka.length > 0)) && (
+                <div className="mb-1 flex flex-wrap items-center gap-2 pb-3">
+                  {move.motion && (
+                    <Pill tone="neutral">
+                      {move.motion === 'both'
+                        ? 'Standing or running'
+                        : move.motion === 'running'
+                          ? 'Running only'
+                          : 'Standing only'}
+                    </Pill>
+                  )}
+                  {move.aka && move.aka.length > 0 && (
+                    <span className="text-[0.78rem] text-faint">
+                      Also called {move.aka.join(', ')}
+                    </span>
                   )}
                 </div>
               )}
 
-              {move.timing && <Field label="Timing" text={move.timing} />}
-              {move.positioning && <Field label="Positioning" text={move.positioning} />}
+              {(move.timing || move.positioning) && (
+                <Fold title="How to do it" defaultOpen>
+                  <div className="space-y-4">
+                    {move.timing && <Field label="Timing" text={move.timing} />}
+                    {move.positioning && <Field label="Positioning" text={move.positioning} />}
+                  </div>
+                </Fold>
+              )}
 
-              {move.whenToUse && move.whenToUse.length > 0 && (
-                <Bullets title="When it is the right choice" items={move.whenToUse} />
+              {((move.whenToUse && move.whenToUse.length > 0) || move.example) && (
+                <Fold title="When to use it" count={move.whenToUse?.length}>
+                  <div className="space-y-4">
+                    {move.whenToUse && move.whenToUse.length > 0 && (
+                      <Bullets items={move.whenToUse} />
+                    )}
+                    {move.example && (
+                      <div className="rounded-xl border border-accent/18 bg-accent/[0.06] p-4">
+                        <p className="label mb-1.5 text-accent">In a match</p>
+                        <p className="prose-body text-ink/90">{move.example}</p>
+                      </div>
+                    )}
+                  </div>
+                </Fold>
               )}
 
               {move.mistakes && move.mistakes.length > 0 && (
-                <Bullets title="Common mistakes" items={move.mistakes} tone="warn" icon={TriangleAlert} />
+                <Fold title="Common mistakes" count={move.mistakes.length} tone="warn">
+                  <Bullets items={move.mistakes} tone="warn" icon={TriangleAlert} />
+                </Fold>
               )}
 
-              {move.example && (
-                <div className="rounded-xl border border-accent/18 bg-accent/[0.06] p-4">
-                  <p className="label mb-1.5 text-accent">In a match</p>
-                  <p className="prose-body text-ink/90">{move.example}</p>
-                </div>
-              )}
-
-              {(move.beginner || move.advanced) && (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {move.beginner && <Tip label="If you are starting out" text={move.beginner} />}
-                  {move.advanced && <Tip label="Once it is automatic" text={move.advanced} />}
-                </div>
-              )}
-
-              {move.combinesWith && move.combinesWith.length > 0 && (
-                <div>
-                  <p className="label mb-2">Combines with</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {move.combinesWith.map((c) => (
-                      <Kbd key={c}>{c}</Kbd>
-                    ))}
+              {(move.beginner || move.advanced || (move.combinesWith && move.combinesWith.length > 0)) && (
+                <Fold title="Getting better at it">
+                  <div className="space-y-4">
+                    {move.beginner && <Tip label="If you are starting out" text={move.beginner} />}
+                    {move.advanced && <Tip label="Once it is automatic" text={move.advanced} />}
+                    {move.combinesWith && move.combinesWith.length > 0 && (
+                      <div>
+                        <p className="label mb-2">Combines with</p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {move.combinesWith.map((c) => (
+                            <Kbd key={c}>{c}</Kbd>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                </div>
+                </Fold>
               )}
 
-              <div className="space-y-3 border-t border-line/10 pt-4">
-                <VerificationNote level={move.verification} />
-                {move.note && <p className="text-[0.82rem] leading-relaxed text-muted">{move.note}</p>}
-                {move.sources && move.sources.length > 0 && (
-                  <div className="flex flex-wrap gap-x-4 gap-y-1">
-                    {sourcesFor(move.sources).map((s) => (
-                      <a key={s.id} href={s.url} target="_blank" rel="noreferrer noopener" className="link text-[0.78rem]">
-                        {s.title}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <Fold title="Where this comes from">
+                <div className="space-y-3">
+                  <VerificationNote level={move.verification} />
+                  {move.note && <p className="text-[0.82rem] leading-relaxed text-muted">{move.note}</p>}
+                  {move.sources && move.sources.length > 0 && (
+                    <div className="flex flex-wrap gap-x-4 gap-y-1">
+                      {sourcesFor(move.sources).map((src) => (
+                        <a
+                          key={src.id}
+                          href={src.url}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="link text-[0.78rem]"
+                        >
+                          {src.title}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </Fold>
 
-              <div className="flex flex-wrap gap-2 pt-1">
+              {/* The two things you do with a tutorial stay out in the open. */}
+              <div className="flex flex-wrap gap-2 border-t border-line/10 pt-4">
                 <Button
                   variant={done ? 'solid' : 'ghost'}
                   size="sm"
