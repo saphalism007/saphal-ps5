@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import { applyTheme, currentChoice, watchSystemTheme } from './lib/theme';
-import { registerServiceWorker } from './lib/update';
+import { registerServiceWorker, watchForUpdates } from './lib/update';
 import './index.css';
 
 /*
@@ -13,6 +13,7 @@ import './index.css';
 applyTheme(currentChoice());
 watchSystemTheme();
 registerServiceWorker();
+watchForUpdates();
 
 const el = document.getElementById('root');
 if (!el) throw new Error('Root element missing');

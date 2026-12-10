@@ -18,24 +18,36 @@ import { useSyncExternalStore } from 'react';
 export type UpdateState = {
   running: string;
   builtAt: string;
+  /** The commit this bundle was built from, and its one line message. */
+  commit: string;
+  note: string;
   published: string | null;
   publishedAt: string | null;
+  publishedCommit: string | null;
+  publishedNote: string | null;
   status: 'unknown' | 'checking' | 'current' | 'outdated' | 'offline';
   checkedAt: string | null;
   /** True once the service worker has a new build staged and waiting. */
   ready: boolean;
   installed: boolean;
+  /** True while an update is being applied by itself, so the page can say so. */
+  applying: boolean;
 };
 
 let state: UpdateState = {
   running: __APP_VERSION__,
   builtAt: __BUILT_AT__,
+  commit: __COMMIT__,
+  note: __NOTE__,
   published: null,
   publishedAt: null,
+  publishedCommit: null,
+  publishedNote: null,
   status: 'unknown',
   checkedAt: null,
   ready: false,
   installed: false,
+  applying: false,
 };
 
 const listeners = new Set<() => void>();
@@ -66,15 +78,24 @@ export async function checkForUpdate(): Promise<UpdateState> {
   try {
     const res = await fetch(`${versionUrl()}?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(String(res.status));
-    const data = (await res.json()) as { version?: string; builtAt?: string };
+    const data = (await res.json()) as {
+      version?: string;
+      builtAt?: string;
+      commit?: string;
+      note?: string;
+    };
     const published = data.version ?? null;
+    const behind = Boolean(published && published !== state.running);
     set({
       published,
       publishedAt: data.builtAt ?? null,
+      publishedCommit: data.commit ?? null,
+      publishedNote: data.note ?? null,
       checkedAt: new Date().toISOString(),
-      status: published && published !== state.running ? 'outdated' : 'current',
+      status: behind ? 'outdated' : 'current',
     });
     if (registration) void registration.update();
+    if (behind) applyWhenItWillNotInterrupt(published as string);
   } catch {
     set({ status: 'offline', checkedAt: new Date().toISOString() });
   }
@@ -82,6 +103,55 @@ export async function checkForUpdate(): Promise<UpdateState> {
 }
 
 let registration: ServiceWorkerRegistration | null = null;
+
+/*
+  Applying an update without being asked.
+
+  A change made for the owner should reach the app on its own: having to
+  notice a banner and press a button is the sort of chore that leaves a
+  device two releases behind. The route lives in the address bar and
+  progress lives in local storage, so a reload costs nothing and puts you
+  back where you were.
+
+  Two things it will not do. It will not pull the page out from under
+  somebody in the middle of typing, so if a text box has the focus it waits
+  for them to finish. And it will not try the same release twice, so a
+  version.json that disagrees with the files beside it cannot start a loop
+  of reloads.
+*/
+let applied: string | null = null;
+
+function isTyping(): boolean {
+  const el = document.activeElement as HTMLElement | null;
+  if (!el) return false;
+  const tag = el.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || el.isContentEditable;
+}
+
+function applyWhenItWillNotInterrupt(version: string) {
+  if (applied === version) return;
+  applied = version;
+
+  const go = () => {
+    set({ applying: true });
+    void updateNow();
+  };
+
+  if (!isTyping()) {
+    // A moment's grace so the page can say what is happening.
+    window.setTimeout(go, 600);
+    return;
+  }
+  set({ ready: true });
+  const onDone = () => {
+    document.removeEventListener('focusout', onDone);
+    window.setTimeout(() => {
+      if (!isTyping()) go();
+      else document.addEventListener('focusout', onDone, { once: true });
+    }, 400);
+  };
+  document.addEventListener('focusout', onDone, { once: true });
+}
 
 /** Applies a staged update, or failing that forces a clean reload. */
 export async function updateNow() {
@@ -101,6 +171,32 @@ export async function updateNow() {
     // Fall through to the reload, which is the thing that actually matters.
   }
   window.location.reload();
+}
+
+/*
+  Watches for a new release, on its own.
+
+  This is deliberately not part of registering the worker. The two are
+  different jobs, and tying them together once meant the check never ran
+  anywhere the worker is skipped, this machine included, which is exactly
+  where it is hardest to notice that it is not running.
+
+  Checks on open, every minute the app stays open, and every time the app
+  comes back to the front. Coming back to the front is the one that counts:
+  a change published while the app sat in the background is already in place
+  by the time it is looked at again.
+*/
+export function watchForUpdates() {
+  void checkForUpdate();
+  window.setInterval(() => void checkForUpdate(), 60 * 1000);
+
+  const onBack = () => {
+    if (document.visibilityState === 'visible') void checkForUpdate();
+  };
+  document.addEventListener('visibilitychange', onBack);
+  window.addEventListener('focus', onBack);
+  window.addEventListener('online', onBack);
+  window.addEventListener('pageshow', onBack);
 }
 
 /*
@@ -133,9 +229,7 @@ export function registerServiceWorker() {
           });
         });
 
-        // A quiet check on open, and again every half hour the app stays open.
         void checkForUpdate();
-        window.setInterval(() => void checkForUpdate(), 30 * 60 * 1000);
       })
       .catch(() => {
         // No worker means no offline start. The app still works.

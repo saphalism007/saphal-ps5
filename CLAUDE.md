@@ -115,7 +115,17 @@ that account and none of them are ours.
 
 `version.json` is emitted at build time by a plugin in `vite.config.ts`, and
 `src/lib/update.ts` compares it against `__APP_VERSION__` compiled into the
-bundle. That comparison is the whole update check. `public/sw.js` gives the
+bundle. That comparison is the whole update check, and both sides carry the commit
+and its message so a version can be matched to a specific change rather than
+a number alone.
+
+`watchForUpdates()` in `src/main.tsx` does the checking: on open, every
+minute, and whenever the app returns to the front. It is deliberately not
+part of `registerServiceWorker()`, which is skipped on localhost: nesting
+them once meant the check ran nowhere it could be observed. A new release is
+applied on its own, but never while a text box has the focus, and never
+twice for the same version, or a `version.json` out of step with the files
+beside it would loop. `public/sw.js` gives the
 network 1.5 seconds to return a fresh `index.html` and falls back to the
 cached one, so the app still opens offline but never opens stale. It must not
 go back to serving the cache first: the index names every page file by a

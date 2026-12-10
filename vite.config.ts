@@ -1,10 +1,26 @@
 /// <reference types="vitest" />
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const pkg = JSON.parse(readFileSync('./package.json', 'utf8')) as { version: string };
 const BUILT_AT = new Date().toISOString();
+
+/*
+  The commit this build came from, so a version can be reconciled against a
+  specific change rather than a number alone. Quiet if git is not there: a
+  build from a plain copy of the folder is still a valid build.
+*/
+function git(...args: string[]): string {
+  try {
+    return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return '';
+  }
+}
+const COMMIT = git('rev-parse', '--short', 'HEAD');
+const NOTE = git('log', '-1', '--format=%s');
 
 /*
   Emits version.json beside the app.
@@ -20,7 +36,11 @@ function versionFile() {
       this.emitFile({
         type: 'asset',
         fileName: 'version.json',
-        source: JSON.stringify({ version: pkg.version, builtAt: BUILT_AT }, null, 2),
+        source: JSON.stringify(
+          { version: pkg.version, builtAt: BUILT_AT, commit: COMMIT, note: NOTE },
+          null,
+          2,
+        ),
       });
     },
     /*
@@ -47,6 +67,8 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __BUILT_AT__: JSON.stringify(BUILT_AT),
+    __COMMIT__: JSON.stringify(COMMIT),
+    __NOTE__: JSON.stringify(NOTE),
   },
   server: { host: true, port: 5173, allowedHosts: ['.local'] },
   preview: { host: true, port: 4173, allowedHosts: ['.local'] },

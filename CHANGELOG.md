@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.2.4
+
+The app now keeps itself up to date, and the version page reconciles
+properly rather than showing two numbers and leaving you to compare them.
+
+### Added
+
+- **Every build records the change it came from.** `version.json` and the
+  bundle both carry the commit and its one line message, so a version can
+  be matched against a specific edit instead of a number on its own. Both
+  sides of the reconciliation show it, which is what makes the version
+  quoted in a conversation checkable against the version in your hand.
+- **A difference line.** Running here, published there, and the difference
+  between them, laid out as a reconciliation. Green when they agree, amber
+  when they do not, and it names both versions when they differ.
+
+### Changed
+
+- **Updates arrive by themselves.** The app checks on open, every minute it
+  stays open, and every time it comes back to the front, which is the one
+  that matters: a release published while the app sat in a pocket is
+  already in place by the time it is looked at again. It then applies the
+  update itself. Update now remains for forcing it through.
+- **It will not interrupt typing.** If a text box has the focus, the update
+  waits until it does not, so nothing is pulled away mid sentence on the
+  setup page.
+- **It will not try the same release twice,** so a `version.json` that
+  disagrees with the files beside it cannot start a loop of reloads.
+
+### Fixed
+
+- **The update check was never running on this machine.** It had been
+  written inside the service worker registration, which is deliberately
+  skipped on localhost, so the periodic check and the on return check
+  existed only where they could not be observed. Checking for a release is
+  not the same job as registering a worker, and they are now separate.
+
+Tested by building two releases, serving the older one, publishing the
+newer underneath it and touching nothing: the app moved from v0.2.3 to
+v0.2.4 inside the minute and stayed on the page it was on.
+
 ## 0.2.3
 
 The last way a release could blank the screen, closed.

@@ -4,7 +4,7 @@ import {
 } from 'lucide-react';
 import { checkForUpdate, updateNow, useUpdate } from '../lib/update';
 import { TOTALS } from '../content';
-import { Button, PageHead, Panel, Pill } from '../components/ui';
+import { Button, PageHead, Panel, Pill, cx } from '../components/ui';
 import Logo from '../components/Logo';
 
 /*
@@ -28,6 +28,39 @@ const STATUS = {
   outdated: { label: 'Update available', tone: 'warn', Icon: Download },
   offline: { label: 'Could not reach the server', tone: 'neutral', Icon: WifiOff },
 } as const;
+
+/* One side of the reconciliation: the number, when it was built, and the
+   change it came from, so a version can be matched to a specific edit. */
+function ReconRow({
+  label,
+  version,
+  built,
+  commit,
+  note,
+}: {
+  label: string;
+  version: string;
+  built: string;
+  commit: string | null;
+  note: string | null;
+}) {
+  return (
+    <div className="border-b border-line/10 px-5 py-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p className="label">{label}</p>
+        <p className="font-display text-2xl font-semibold tabular-nums">{version}</p>
+      </div>
+      <p className="prose-body mt-1 text-[0.84rem]">Built {built}</p>
+      {note && (
+        <p className="prose-body mt-1 text-[0.84rem]">
+          {commit && <code className="font-mono text-[0.9em] text-faint">{commit}</code>}
+          {commit ? ' ' : ''}
+          {note}
+        </p>
+      )}
+    </div>
+  );
+}
 
 export default function Version() {
   const u = useUpdate();
@@ -64,22 +97,60 @@ export default function Version() {
         </div>
       </Panel>
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2">
-        <Panel className="p-5">
-          <p className="label mb-2">Running on this device</p>
-          <p className="font-display text-2xl font-semibold tabular-nums">v{u.running}</p>
-          <p className="prose-body mt-1 text-[0.84rem]">Built {when(u.builtAt)}</p>
-        </Panel>
-        <Panel className="p-5">
-          <p className="label mb-2">Published on the server</p>
-          <p className="font-display text-2xl font-semibold tabular-nums">
-            {u.published ? `v${u.published}` : 'unknown'}
+      {/*
+        Laid out as a reconciliation rather than two numbers side by side:
+        what is here, what is there, and the difference between them, which
+        is the line that actually answers the question.
+      */}
+      <Panel className="mb-6 overflow-hidden">
+        <div className="border-b border-line/10 px-5 py-3">
+          <p className="label">Reconciliation</p>
+        </div>
+        <ReconRow
+          label="Running on this device"
+          version={`v${u.running}`}
+          built={when(u.builtAt)}
+          commit={u.commit}
+          note={u.note}
+        />
+        <ReconRow
+          label="Published on the server"
+          version={u.published ? `v${u.published}` : 'unknown'}
+          built={u.publishedAt ? when(u.publishedAt) : 'no answer from the server yet'}
+          commit={u.publishedCommit}
+          note={u.publishedNote}
+        />
+        <div
+          className={cx(
+            'flex flex-wrap items-center justify-between gap-3 px-5 py-4',
+            matches ? 'bg-good/[0.06]' : u.status === 'outdated' ? 'bg-warn/[0.07]' : undefined,
+          )}
+        >
+          <p className="label">Difference</p>
+          <p
+            className={cx(
+              'font-display text-[1.05rem] font-semibold',
+              matches ? 'text-good' : u.status === 'outdated' ? 'text-warn' : 'text-muted',
+            )}
+          >
+            {u.published === null
+              ? 'nothing to compare yet'
+              : matches
+                ? 'none, the two agree'
+                : `v${u.running} here against v${u.published} published`}
           </p>
-          <p className="prose-body mt-1 text-[0.84rem]">
-            {u.publishedAt ? `Built ${when(u.publishedAt)}` : 'No answer from the server yet'}
+        </div>
+      </Panel>
+
+      {u.applying && (
+        <Panel className="mb-6 border-accent/30 p-5">
+          <p className="text-[0.95rem] font-medium text-ink">Updating now</p>
+          <p className="prose-body mt-1 text-[0.87rem]">
+            A newer build was published, so the app is loading it. This takes a second and puts
+            you back on this page.
           </p>
         </Panel>
-      </div>
+      )}
 
       <Panel className="mb-6 p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
