@@ -10,10 +10,23 @@
   new deploy cannot leave a half updated cache behind.
 */
 
-const VERSION = 'saphal-ps5-v1';
+/*
+  The build rewrites this name to carry the release number, so each release
+  caches under a name of its own and the activate step above clears the rest.
+  On localhost it keeps the name below, which is harmless: the app does not
+  register a worker there at all.
+*/
+const VERSION = 'saphal-ps5-0.2.2';
 const SHELL = `${VERSION}-shell`;
 const ASSETS = `${VERSION}-assets`;
 const KEEP = [SHELL, ASSETS];
+
+/*
+  How long a navigation waits for a fresh index before falling back to the
+  cached one. Long enough for a normal connection to win, short enough that
+  a dead one is not noticeable.
+*/
+const NAVIGATE_TIMEOUT_MS = 1500;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -52,19 +65,36 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigations: cached shell first so the app opens instantly, refreshed behind.
+  /*
+    Navigations: the newest index we can get quickly, falling back to the
+    cached one.
+
+    This used to serve the cached index first and refresh behind it, which
+    opened instantly and was wrong. The index names the page files by a hash
+    of their contents, a deploy renames them, and a stale index therefore
+    asks for files that are no longer on the server. The first page you
+    opened that you had not visited before the deploy came up blank.
+
+    So the network gets a short head start instead. On a working connection
+    that is a few hundred milliseconds for one small file and the app is
+    correct; on a slow or dead one the cached index still arrives on time
+    and the app still opens with no connection at all.
+  */
   if (req.mode === 'navigate') {
     event.respondWith(
       (async () => {
         const cache = await caches.open(SHELL);
-        const cached = await cache.match('./index.html');
-        const network = fetch(req)
+        const fresh = fetch(req)
           .then((res) => {
             if (res.ok) cache.put('./index.html', res.clone());
-            return res;
+            return res.ok ? res : undefined;
           })
           .catch(() => undefined);
-        return cached || (await network) || new Response('Offline', { status: 503 });
+        const timeout = new Promise((resolve) => setTimeout(resolve, NAVIGATE_TIMEOUT_MS));
+        const winner = await Promise.race([fresh, timeout]);
+        if (winner) return winner;
+        const cached = await cache.match('./index.html');
+        return cached || (await fresh) || new Response('Offline', { status: 503 });
       })(),
     );
     return;
