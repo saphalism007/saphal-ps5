@@ -76,7 +76,7 @@ export default function Home() {
                         className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[0.84rem] text-muted transition-colors group-hover:text-ink/90"
                       >
                         <Icon size={14} className="shrink-0 text-accent/80" />
-                        <span className="truncate">{s.title}</span>
+                        <span className="leading-snug">{s.title}</span>
                       </span>
                     );
                   })}
@@ -169,7 +169,7 @@ export default function Home() {
                 <li key={m.id}>
                   <Link
                     to={`/${m.game === 'fc27' ? 'fc27' : m.game}/${m.section}?move=${m.id}`}
-                    className="block truncate text-[0.86rem] text-muted transition-colors hover:text-ink"
+                    className="block text-[0.86rem] leading-snug text-muted transition-colors hover:text-ink"
                   >
                     {m.title}
                   </Link>

@@ -61,7 +61,7 @@ export default function QuickControls() {
       />
 
       <div className="mb-6 flex flex-wrap items-center gap-2">
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {GAMES.map((g) => (
             <button
               key={g.id}

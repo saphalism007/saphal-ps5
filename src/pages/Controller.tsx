@@ -167,8 +167,8 @@ export default function Controller({ game }: { game: GameId }) {
                   >
                     <span className="kbd mt-0.5 shrink-0">{BUTTONS[id].short}</span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[0.86rem] font-medium text-ink">{r.role}</span>
-                      <span className="block truncate text-[0.76rem] text-faint">{BUTTONS[id].name}</span>
+                      <span className="block text-[0.86rem] font-medium leading-snug text-ink">{r.role}</span>
+                      <span className="block text-[0.76rem] leading-snug text-faint">{BUTTONS[id].name}</span>
                     </span>
                   </button>
                 );

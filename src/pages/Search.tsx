@@ -80,13 +80,13 @@ export default function Search() {
       </div>
 
       <div className="mb-7 flex flex-wrap gap-2">
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           <Chip label="All games" active={game === 'all'} onClick={() => setGame('all')} />
           {GAMES.map((g) => (
             <Chip key={g.id} label={g.shortTitle} active={game === g.id} onClick={() => setGame(g.id)} />
           ))}
         </div>
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {KINDS.map((k) => (
             <Chip key={k.id} label={k.label} active={kind === k.id} onClick={() => setKind(k.id)} />
           ))}
@@ -181,7 +181,7 @@ function HitRow({ hit }: { hit: Hit }) {
             <p className="font-display text-[0.98rem] font-semibold text-ink">{hit.title}</p>
             <span className="text-[0.72rem] uppercase tracking-wider text-faint">{hit.section}</span>
           </div>
-          <p className="mt-1.5 line-clamp-2 text-[0.84rem] leading-relaxed text-muted">{hit.blurb}</p>
+          <p className="mt-1.5 text-[0.84rem] leading-relaxed text-muted">{hit.blurb}</p>
           <div className="mt-2.5">
             <Kbd>{hit.input}</Kbd>
           </div>

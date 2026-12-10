@@ -87,7 +87,7 @@ export default function Skills() {
           />
         </div>
 
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           <StarChip label="All" active={star === 'all'} onClick={() => setStar('all')} />
           {STARS.map((s) => (
             <StarChip
@@ -100,7 +100,7 @@ export default function Skills() {
           ))}
         </div>
 
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {(['all', 'standing', 'running'] as const).map((m) => (
             <button
               key={m}

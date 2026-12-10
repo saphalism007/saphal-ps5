@@ -192,7 +192,7 @@ function Sidebar({ className, onNavigate }: { className?: string; onNavigate?: (
                       )}
                     >
                       <Gamepad2 size={15} className={within('/fc27') ? 'text-accent' : undefined} />
-                      <span className="min-w-0 flex-1 truncate">{game.shortTitle}</span>
+                      <span className="min-w-0 flex-1 leading-snug">{game.shortTitle}</span>
                       <ChevronRight
                         size={14}
                         className={cx('shrink-0 text-faint transition-transform', open === 'fc27' && 'rotate-90')}
@@ -214,7 +214,7 @@ function Sidebar({ className, onNavigate }: { className?: string; onNavigate?: (
                               )}
                             >
                               <Icon size={13} className="shrink-0" />
-                              <span className="truncate">{s.title}</span>
+                              <span className="leading-snug">{s.title}</span>
                             </Link>
                           );
                         })}
@@ -297,7 +297,7 @@ function NavItem({
       )}
     >
       <Icon size={15} className={active ? 'text-accent' : undefined} />
-      <span className="min-w-0 flex-1 truncate">{label}</span>
+      <span className="min-w-0 flex-1 leading-snug">{label}</span>
       {badge !== undefined && (
         <span className="shrink-0 rounded-full bg-line/10 px-1.5 py-0.5 text-[0.66rem] text-muted">{badge}</span>
       )}

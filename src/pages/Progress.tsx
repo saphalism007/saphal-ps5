@@ -146,7 +146,7 @@ export default function ProgressPage() {
                 className="rounded-xl border border-line/10 p-4 transition-colors hover:border-accent/30"
               >
                 <p className="text-[0.9rem] font-medium text-ink">{m.title}</p>
-                <p className="mt-1 line-clamp-2 text-[0.82rem] leading-relaxed text-muted">{m.summary}</p>
+                <p className="mt-1 text-[0.82rem] leading-relaxed text-muted">{m.summary}</p>
               </Link>
             ))}
           </div>
@@ -245,7 +245,7 @@ export function Saved() {
                   <p className="font-display text-[0.96rem] font-semibold text-ink">{m.title}</p>
                   <span className="text-[0.72rem] uppercase tracking-wider text-faint">{m.section}</span>
                 </div>
-                <p className="mt-1.5 line-clamp-2 text-[0.84rem] leading-relaxed text-muted">{m.summary}</p>
+                <p className="mt-1.5 text-[0.84rem] leading-relaxed text-muted">{m.summary}</p>
                 <p className="mt-2 text-[0.8rem] text-accent">{m.inputText}</p>
               </div>
               {saved.completed.includes(m.id) && (

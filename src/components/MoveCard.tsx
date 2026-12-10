@@ -29,14 +29,20 @@ export default function MoveCard({ move, defaultOpen = false }: { move: Move; de
         done && !open && 'border-good/20',
       )}
     >
-      <div className="flex flex-wrap items-start gap-3 p-4 sm:p-5">
+      {/*
+        The two action buttons sit over the card rather than beside it. Beside
+        it they take a fixed width out of every line of the summary, which on a
+        phone leaves the text wrapping in a column barely half the screen wide.
+        Only the title row keeps clear of them.
+      */}
+      <div className="relative p-4 sm:p-5">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="min-w-0 flex-1 text-left"
+          className="block w-full text-left"
         >
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 pr-[4.75rem]">
             <h3 className="font-display text-[1.06rem] font-semibold leading-snug text-ink">{move.title}</h3>
             {move.stars !== undefined && <Stars count={move.stars} />}
             {done && (
@@ -45,7 +51,7 @@ export default function MoveCard({ move, defaultOpen = false }: { move: Move; de
               </span>
             )}
           </div>
-          <p className="prose-body mt-1.5 line-clamp-2">{move.summary}</p>
+          <p className="prose-body mt-1.5">{move.summary}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Kbd>{move.inputText}</Kbd>
             <DifficultyPill level={move.difficulty} />
@@ -53,7 +59,7 @@ export default function MoveCard({ move, defaultOpen = false }: { move: Move; de
           </div>
         </button>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="absolute right-3 top-3 flex shrink-0 items-center gap-1 sm:right-4 sm:top-4">
           <Button
             variant="quiet"
             size="sm"

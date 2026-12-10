@@ -73,7 +73,7 @@ export default function MoveSection({
       {children}
 
       <div className="mb-6 flex flex-wrap items-center gap-2">
-        <div className="relative min-w-[13rem] flex-1 sm:max-w-xs">
+        <div className="relative min-w-[11rem] flex-1 sm:max-w-xs">
           <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint" />
           <input
             value={term}
@@ -85,7 +85,7 @@ export default function MoveSection({
           />
         </div>
 
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {LEVELS.map((l) => (
             <button
               key={l}
