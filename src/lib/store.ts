@@ -110,8 +110,10 @@ export const actions = {
   setStoryUpTo(ids: string[]) {
     commit({ ...state, storyDone: [...new Set([...state.storyDone, ...ids])] });
   },
-  clearStory() {
-    commit({ ...state, storyDone: [] });
+  /** Clears one story's ids, so clearing GTA VI does not wipe the campaign. */
+  clearStory(ids: string[]) {
+    const drop = new Set(ids);
+    commit({ ...state, storyDone: state.storyDone.filter((id) => !drop.has(id)) });
   },
   setGearNote(itemId: string, text: string) {
     commit({ ...state, gearNotes: { ...state.gearNotes, [itemId]: text } });

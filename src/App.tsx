@@ -27,7 +27,8 @@ const Cheats = lazy(page(() => import('./pages/Cheats')));
 const Version = lazy(page(() => import('./pages/Version')));
 const TestMe = lazy(page(() => import('./pages/TestMe')));
 const CheatSheet = lazy(page(() => import('./pages/CheatSheet')));
-const Story = lazy(page(() => import('./pages/Story')));
+const Gta6Story = lazy(page(() => import('./pages/Story').then((m) => ({ default: m.Gta6Story }))));
+const Mw4Campaign = lazy(page(() => import('./pages/Story')));
 const ConsolePage = lazy(page(() => import('./pages/Console')));
 
 import {
@@ -50,6 +51,7 @@ const TAB_NAMES: Record<string, string> = {
   onfoot: 'On foot',
   test: 'Test me',
   story: 'The story',
+  campaign: 'The campaign',
   quick: 'Quick controls',
 };
 
@@ -296,7 +298,7 @@ function gta6Section(section: string): React.ReactNode {
         />
       );
     case 'story':
-      return <Story />;
+      return <Gta6Story />;
     case 'test':
       return <TestMe game="gta6" />;
     case 'cheatsheet':
@@ -359,6 +361,8 @@ function mw4Section(section: string): React.ReactNode {
           note={MW4_LAYOUT_NOTE}
         />
       );
+    case 'campaign':
+      return <Mw4Campaign />;
     case 'test':
       return <TestMe game="mw4" />;
     case 'cheatsheet':

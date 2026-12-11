@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.5.0
+
+### Added
+
+- **The Modern Warfare 4 campaign, all sixteen missions in order**, each with
+  where it is set, from Mayhem in South Korea to Greater Good. It is the same
+  checklist the GTA VI story uses, so it ticks off and remembers where you
+  are the same way.
+
+### Changed
+
+- **The mission names stay shown once you ask for them.** The choice is kept
+  with the rest of your settings and holds across both games and across
+  visits. Having to press the button every time is the sort of thing that
+  makes a page not worth opening.
+- **The GTA VI missions are no longer folded away.** The point of the page is
+  to see the run in order, and five folds between you and it meant opening
+  all five on every visit.
+- Starting the tally again now clears only the game you are looking at.
+  Before, it emptied both.
+
+### How the campaign list is sourced
+
+Activision publishes no mission list, so none of it is marked official, and a
+test enforces that. It is taken from two specialist references compared line
+by line: Game8, updated 20 October 2026, which gives a numbered table, and
+GamesAtlas, which gives the same sixteen in the same order and is the only
+one of the two to give a location for each. They differ on nothing but
+capitals, Out in the Cold against Out In The Cold, and that is recorded on
+the entry rather than silently resolved. Neither holds any name back, so none
+is hidden, but the page still covers them until asked.
+
+Four more tests: sixteen missions numbered one to sixteen, no id shared with
+the GTA VI list, the run opens on Mayhem and ends on Greater Good, and
+neither reference may be marked official.
+
 ## 0.4.1
 
 ### Changed

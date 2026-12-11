@@ -320,6 +320,24 @@ export const SOURCES: Source[] = [
     retrieved: '2026-12-11',
     note: 'Josh West, updated 24 November 2026. The same list, plus three optional missions, which is the whole of why some counts say 94.',
   },
+  {
+    id: 'mw4-missions-game8',
+    title: 'Campaign Missions List and Walkthrough',
+    publisher: 'Game8',
+    url: 'https://game8.co/games/Call-of-Duty-Modern-Warfare-4/archives/630965',
+    kind: 'specialist',
+    retrieved: '2026-12-11',
+    note: 'Updated 20 October 2026. A numbered table of all sixteen campaign missions.',
+  },
+  {
+    id: 'mw4-missions-gamesatlas',
+    title: 'Modern Warfare 4 Campaign Missions List, Length and Rewards',
+    publisher: 'GamesAtlas',
+    url: 'https://www.gamesatlas.com/articles/modern-warfare-4-campaign-missions-list-length-and-rewards',
+    kind: 'specialist',
+    retrieved: '2026-12-11',
+    note: 'The same sixteen in the same order, and the only one of the two that gives a location for each.',
+  },
 ];
 
 export const SOURCE_BY_ID = new Map(SOURCES.map((s) => [s.id, s]));

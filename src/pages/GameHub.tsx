@@ -35,6 +35,7 @@ const OTHER_SECTIONS: Record<string, { id: string; title: string; blurb: string;
     { id: 'loadouts', title: 'Loadouts and practice', blurb: 'Attachments, map awareness and the practice drills.', icon: 'Dumbbell' },
     { id: 'guides', title: 'Guide library', blurb: 'Aim, movement, maps, camos and the current meta.', icon: 'Library' },
     { id: 'settings', title: 'Settings to use', blurb: 'Button layout, sensitivity, deadzone, field of view and audio.', icon: 'SlidersHorizontal' },
+    { id: 'campaign', title: 'The campaign', blurb: 'All sixteen missions in order, with where each one is set. Names stay covered until you ask.', icon: 'ListChecks' },
     { id: 'test', title: 'Test me', blurb: 'The app asks for the input and you answer from memory.', icon: 'Brain' },
     { id: 'cheatsheet', title: 'Cheat sheet', blurb: 'Every control on one page, made to be scanned or printed.', icon: 'FileText' },
   ],

@@ -76,6 +76,17 @@ rule, and hides `aside`, `header`, `nav` and anything marked `print-hide`.
 entry is from a PlayStation support page and the menu path is written the
 way the console writes it.
 
+`src/pages/Story.tsx` serves both mission lists: `Gta6Story` and the default
+export `Mw4Campaign`. The only real difference between them is whether the
+missions are grouped into chapters, so chapter headers appear only when there
+is more than one chapter. The reveal is a pref, not component state, so the
+names stay shown across visits and across both games, and the list is never
+folded away: the page exists to show the run in order.
+
+`src/content/mw4-campaign.ts` is the Modern Warfare 4 campaign, sixteen
+missions in one run. Activision publishes no mission list, so nothing in it
+may be marked `official`, and a test enforces that.
+
 `src/content/gta6-story.ts` is the GTA VI story. Rockstar publishes no
 mission list, so nothing in it may be marked `official`, and a test enforces
 that. It is two specialist references compared line by line; where they

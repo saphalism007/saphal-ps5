@@ -6,6 +6,7 @@ import {
   GTA6_STORY,
   GTA6_STORY_SOURCES,
 } from '../content/gta6-story';
+import { MW4_CAMPAIGN, MW4_CAMPAIGN_SOURCES, MW4_MISSION_COUNT } from '../content/mw4-campaign';
 import { SOURCE_BY_ID } from '../content/sources';
 import { ICON_NAMES } from '../lib/icons';
 
@@ -119,5 +120,38 @@ describe('the GTA VI story list', () => {
       '2.12 Twist Wrist, Smash, Grab',
       '3.9 Kitty Litter Labs',
     ]);
+  });
+});
+
+describe('the Modern Warfare 4 campaign list', () => {
+  it('holds sixteen missions, numbered one to sixteen', () => {
+    expect(MW4_MISSION_COUNT).toBe(16);
+    const ns = MW4_CAMPAIGN.flatMap((c) => c.missions.map((m) => m.n));
+    expect(ns).toEqual(Array.from({ length: 16 }, (_, i) => i + 1));
+  });
+
+  it('has a unique id for every mission, and none clashes with GTA VI', () => {
+    const mine = MW4_CAMPAIGN.flatMap((c) => c.missions.map((m) => m.id));
+    expect(new Set(mine).size).toBe(mine.length);
+    const theirs = new Set(GTA6_STORY.flatMap((c) => c.missions.map((m) => m.id)));
+    for (const id of mine) {
+      expect(theirs.has(id), `${id} is used by both games`).toBe(false);
+    }
+  });
+
+  it('opens on Mayhem and ends on Greater Good', () => {
+    const titles = MW4_CAMPAIGN.flatMap((c) => c.missions.map((m) => m.title));
+    expect(titles[0]).toBe('Mayhem');
+    expect(titles[titles.length - 1]).toBe('Greater Good');
+  });
+
+  it('cites both references, and neither is official', () => {
+    expect(MW4_CAMPAIGN_SOURCES.length).toBeGreaterThan(1);
+    for (const id of MW4_CAMPAIGN_SOURCES) {
+      expect(SOURCE_BY_ID.has(id), `unknown source ${id}`).toBe(true);
+      /* Activision publishes no mission list, so nothing here may claim to
+         be official material. */
+      expect(SOURCE_BY_ID.get(id)?.kind, `${id} must not be official`).not.toBe('official');
+    }
   });
 });

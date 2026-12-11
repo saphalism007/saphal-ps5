@@ -419,6 +419,8 @@ export type StoryMission = {
   title: string;
   /** One line, as plain as possible, without giving away the turn. */
   gist?: string;
+  /** Where it is set, where a reference gives it. */
+  place?: string;
   /** Not required to finish the story. */
   optional?: boolean;
   /** The name is a spoiler and is held back by the references themselves. */
@@ -430,8 +432,8 @@ export type StoryChapter = {
   id: string;
   n: number;
   title: string;
-  /** Where it is set. */
-  place: string;
+  /** Where it is set. Left out by a campaign that is not split by place. */
+  place?: string;
   missions: StoryMission[];
   /** Anything that becomes unavailable once the chapter ends. */
   warning?: string;
